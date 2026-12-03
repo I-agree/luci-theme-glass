@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Liquid Glass Mixins — luci-theme-glass
+   --------------------------------------------------------------------------
+   The look follows Apple's Liquid Glass (the material glisse implements
+   for the web) rather than plain frosted glassmorphism:
+
+     1. a translucent tint that the page shows through, lifted with
+        saturation and a touch of brightness;
+     2. a lit rim — one hairline of specular light along the top edge,
+        a softer one along the bottom, and a faint side rim;
+     3. an inner glow just under the top lip and a shaded inner base,
+        which read as the thickness of the glass;
+     4. a floating drop shadow, wide and soft, that lifts the pane off
+        the backdrop;
+     5. a slow specular sheen that drifts across the surface;
+     6. a springy press response on anything interactive.
+
+   Nothing here relies on JS or SVG. Where the browser supports corner-shape
+   the panes are squircles, elsewhere they stay round.
+   ========================================================================== */
+
+/* Shared surface: tint + frost + thickness. */
+.lg-surface(@tint: var(--lg-tint); @blur: var(--glass-blur)) {
+  background-color: @tint;
+  background-image:
+    /* top specular wash */
+    linear-gradient(
+      180deg,
+      var(--lg-wash-1) 0%,
+      var(--lg-wash-2) 14%,
+      var(--lg-wash-3) 42%,
+      var(--lg-wash-4) 100%
+    ),
+    /* diagonal sheen */
+    linear-gradient(
+      126deg,
+      var(--lg-sheen-a) 0%,
+      var(--lg-sheen-b) 34%,
+      var(--lg-wash-3) 62%,
+      var(--lg-sheen-c) 100%
+    );
+  backdrop-filter: blur(@blur) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+  -webkit-backdrop-filter: blur(@blur) saturate(var(--lg-sat)) brightness(var(--lg-bright));
+  border: 0.5px solid var(--lg-hairline);
+  box-shadow:
+    /* crisp lit rim */
+    inset 0 0 0 1px var(--lg-rim-1),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 2px 4px -2px rgba(12, 16, 28, 0.10),
+    /* soft light band just inside the rim */
+    inset 0 0 14px -2px var(--lg-inner-light),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.04),
+    /* top lip glow + shaded base read as thickness */
+    inset 0 20px 34px -24px rgba(255, 255, 255, 0.62),
+    inset 0 -24px 34px -26px var(--lg-inner-shade),
+    /* float */
+    0 28px 60px -24px var(--lg-drop-1),
+    0 10px 22px -12px var(--lg-drop-2),
+    0 1px 2px rgba(12, 16, 28, 0.12);
+  corner-shape: var(--lg-corner-shape, squircle);
+}
+
+/* 1px specular ring, masked to the border. Sits above the tint but below
+   interactive content, and costs one gradient + one mask. */
+.lg-rim-ring() {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      155deg,
+      var(--lg-rim-1) 0%,
+      rgba(255, 255, 255, 0.08) 24%,
+      rgba(255, 255, 255, 0.02) 55%,
+      var(--lg-rim-2) 82%,
+      var(--lg-rim-1) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+}
+
+/* Pointer-following specular highlight (needs .lg-live from liquid-glass.js).
+   Without JS the vars default to the top centre, so it still reads as a
+   fixed top light. Kept extremely faint so text never washes out. */
+.lg-sheen() {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      420px circle at var(--lg-mx, 50%) var(--lg-my, 0%),
+      var(--lg-spot) 0%,
+      rgba(255, 255, 255, 0.06) 42%,
+      rgba(255, 255, 255, 0) 68%
+    );
+    opacity: calc(0.55 * var(--lg-sheen));
+    transition: opacity 0.25s ease;
+  }
+}
+
+/* Standard pane — content cards, sections, popovers.
+   Opaque-ish surface (glisse's --lg-surface), not clear glass: content sits
+   on it, so it must stay readable over a vivid wallpaper. */
+.glass-effect() {
+  position: relative;
+  .lg-surface(var(--lg-surface), 22px);
+  .lg-rim-ring();
+  border-radius: var(--radius-lg);
+}
+
+/* Frosted pane — sidebar, login card, modal: more tint, more blur */
+.glass-frosted() {
+  position: relative;
+  .lg-surface(var(--lg-tint-strong), 34px);
+  .lg-rim-ring();
+  .lg-sheen();
+  border-radius: var(--radius-xl);
+}
+
+/* Clear glass — barely tinted, mostly bend (nested / secondary elements) */
+.glass-subtle() {
+  position: relative;
+  background-color: var(--lg-tint-clear);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.02) 55%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 0.5px solid rgba(255, 255, 255, 0.34);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px -6px var(--lg-drop-2);
+}
+
+/* Hover: light lifts a touch, never a solid fill */
+.glass-hover() {
+  background-color: var(--glass-bg-hover);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    inset 1px 0 0 var(--lg-rim-side),
+    inset -1px 0 0 var(--lg-rim-side),
+    inset 0 22px 44px -28px rgba(255, 255, 255, 0.52),
+    inset 0 -24px 44px -30px var(--lg-inner-shade),
+    0 24px 56px -22px var(--lg-drop-1),
+    0 4px 12px -4px var(--lg-drop-2);
+}
+
+/* Top hairline glow, kept for backwards compatibility with existing calls */
+.glass-inner-glow() {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lg-rim-1), transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+/* Springy press for controls: squash, then let the spring settle. */
+.glass-press() {
+  transition:
+    transform 0.22s var(--lg-ease-spring),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  will-change: transform;
+
+  &:active {
+    transform: scale(0.965);
+    transition-duration: 0.08s;
+  }
+}
+
+/* Faint outer halo used on focus / hover of interactive glass. */
+.glass-halo() {
+  box-shadow:
+    0 0 0 3px rgba(var(--color-primary-rgb), 0.16),
+    0 10px 24px -10px var(--lg-drop-1);
+}

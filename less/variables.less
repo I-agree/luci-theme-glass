@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Design Tokens — luci-theme-glass
+   All CSS custom properties live here for easy theming.
+   ========================================================================== */
+
+:root {
+  /* ---- Typography ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --font-size-base: 0.875rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.75rem;
+  --line-height: 1.5;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---- Colors — Light mode ---- */
+  --color-primary: #007AFF;
+  --color-primary-hover: #0066d6;
+  --color-primary-active: #004fad;
+  --color-primary-rgb: 0, 122, 255;
+
+  --color-success: #34C759;
+  --color-warning: #FF9500;
+  --color-danger: #FF3B30;
+  --color-info: #5AC8FA;
+
+  --color-text: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #aeaeb2;
+  --color-text-inverse: #ffffff;
+
+  --color-bg: #f5f5f7;
+  --color-bg-elevated: #ffffff;
+  --color-bg-secondary: #e8e8ed;
+
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.16);
+  --color-separator: rgba(60, 60, 67, 0.12);
+
+  /* ---- Glassmorphism ---- */
+  --glass-blur: 24px;
+  --glass-saturate: 190%;
+  --glass-bg: rgba(247, 249, 255, 0.60);
+  --glass-bg-hover: rgba(250, 251, 255, 0.72);
+  --glass-bg-strong: rgba(247, 249, 255, 0.70);
+  --glass-border: rgba(255, 255, 255, 0.60);
+  --glass-shadow: 0 2px 16px rgba(0, 0, 0, 0.06),
+    0 0 1px rgba(0, 0, 0, 0.08);
+  --glass-shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.10),
+    0 0 1px rgba(0, 0, 0, 0.06);
+
+  /* ---- Liquid Glass material ---- */
+  /* Tint comes from the UCI-tunable --glass-bg, so transparency still works */
+  --lg-surface: rgba(251, 252, 254, 0.90);
+  --lg-surface-strong: rgba(253, 253, 255, 0.94);
+  --lg-field: rgba(118, 128, 145, 0.10);
+  --lg-chrome: rgba(242, 243, 247, 0.66);
+  --lg-tint: var(--glass-bg);
+  --lg-tint-strong: var(--glass-bg-strong);
+  --lg-tint-clear: rgba(255, 255, 255, 0.30);
+  --lg-hairline: rgba(255, 255, 255, 0.52);
+  --lg-rim-1: rgba(255, 255, 255, 0.92);
+  --lg-rim-2: rgba(255, 255, 255, 0.34);
+  --lg-rim-side: rgba(255, 255, 255, 0.22);
+  --lg-inner-light: rgba(255, 255, 255, 0.34);
+  --lg-inner-shade: rgba(10, 14, 24, 0.10);
+  --lg-drop-1: rgba(10, 14, 28, 0.42);
+  --lg-drop-2: rgba(16, 20, 34, 0.22);
+  --lg-sat: 165%;
+  --lg-bright: 1.02;
+  --lg-sheen: 1;
+  --lg-ease-spring: cubic-bezier(0.22, 1.36, 0.36, 1);
+  --lg-corner-shape: squircle;
+
+  /* Specular washes — light mode is a real reflection, dark mode is a
+     restrained one, so the material doesn't turn milky on a dark page. */
+  --lg-wash-1: rgba(255, 255, 255, 0.16);
+  --lg-wash-2: rgba(255, 255, 255, 0.05);
+  --lg-wash-3: rgba(255, 255, 255, 0.00);
+  --lg-wash-4: rgba(255, 255, 255, 0.035);
+  --lg-sheen-a: rgba(255, 255, 255, 0.16);
+  --lg-sheen-b: rgba(255, 255, 255, 0.03);
+  --lg-sheen-c: rgba(255, 255, 255, 0.10);
+  --lg-spot: rgba(255, 255, 255, 0.22);
+  --lg-ambient-1: rgba(255, 255, 255, 0.55);
+  --lg-ambient-2: rgba(255, 255, 255, 0.38);
+
+  /* Specular tint for primary / destructive glass controls */
+  --lg-accent-tint: rgba(var(--color-primary-rgb), 0.16);
+  --lg-accent-tint-strong: rgba(var(--color-primary-rgb), 0.26);
+
+  /* ---- Layout ---- */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 64px;
+  --sidebar-gap: 10px;
+  --header-height: 56px;
+  --content-max-width: none;
+  --content-padding: 24px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-2xl: 34px;
+  --radius-full: 9999px;
+
+  /* ---- Spacing ---- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+
+  /* ---- Transitions ---- */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Z-index ---- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-header: 400;
+  --z-overlay: 500;
+  --z-modal: 600;
+  --z-toast: 700;
+
+  /* ---- Background ----
+     Liquid Glass needs colour and light behind it. A plain grey wall makes
+     every panel read as a faint outline. These soft light blobs give the
+     glass something to bend and tint. Users can still drop their own
+     wallpaper into /www/luci-static/glass/background/. */
+  --bg-gradient:
+    radial-gradient(1100px 760px at 4% -10%, rgba(47, 107, 255, 0.88) 0%, rgba(47, 107, 255, 0) 64%),
+    radial-gradient(1000px 780px at 100% 0%, rgba(255, 79, 158, 0.82) 0%, rgba(255, 79, 158, 0) 62%),
+    radial-gradient(950px 760px at 82% 104%, rgba(35, 214, 189, 0.62) 0%, rgba(35, 214, 189, 0) 62%),
+    radial-gradient(720px 560px at 16% 104%, rgba(255, 181, 74, 0.52) 0%, rgba(255, 181, 74, 0) 60%),
+    linear-gradient(150deg, #6f93ef 0%, #a58ee6 44%, #d98fc9 100%);
+}

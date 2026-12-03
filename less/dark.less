@@ -1,0 +1,1173 @@
+/* ==========================================================================
+   Dark Mode — luci-theme-glass
+   Compiled separately and injected by header.ut when dark mode is active.
+   ========================================================================== */
+
+:root {
+  /* ---- Colors — Dark mode ---- */
+  --color-primary: #0A84FF;
+  --color-primary-hover: #409cff;
+  --color-primary-active: #0066d6;
+  --color-primary-rgb: 10, 132, 255;
+
+  --color-success: #30D158;
+  --color-warning: #FFD60A;
+  --color-danger: #FF453A;
+  --color-info: #64D2FF;
+
+  --color-text: #f5f5f7;
+  --color-text-secondary: #98989d;
+  --color-text-tertiary: #636366;
+  --color-text-inverse: #1d1d1f;
+
+  --color-bg: #1c1c1e;
+  --color-bg-elevated: #2c2c2e;
+  --color-bg-secondary: #3a3a3c;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-separator: rgba(84, 84, 88, 0.36);
+
+  /* ---- Dark glassmorphism ---- */
+  --glass-blur: 25px;
+  --glass-saturate: 180%;
+  --glass-bg: rgba(38, 38, 42, 0.55);
+  --glass-bg-hover: rgba(52, 52, 56, 0.65);
+  --glass-bg-strong: rgba(38, 38, 42, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 2px 16px rgba(0, 0, 0, 0.20),
+    0 0 1px rgba(0, 0, 0, 0.25);
+  --glass-shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.30),
+    0 0 1px rgba(0, 0, 0, 0.15);
+
+  /* ---- Dark background ---- */
+  --bg-gradient: linear-gradient(135deg, #2c2e3a 0%, #353848 50%, #2a2d38 100%);
+}
+
+/* ---- Dark-mode-specific overrides ---- */
+
+/* Inputs need darker backgrounds */
+.cbi-input-text,
+.cbi-input-password,
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  background: rgba(44, 44, 46, 0.55);
+}
+
+/* Login card */
+.login-card {
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  background-color: rgba(38, 38, 42, 0.55);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 16px rgba(255, 255, 255, 0.06);
+}
+
+.login-form .login-field input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 4px rgba(255, 255, 255, 0.04);
+}
+
+.login-btn {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.06) 25%,
+    rgba(240, 248, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.05) 75%,
+    rgba(230, 240, 255, 0.06) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.30),
+    0 1px 4px rgba(0, 0, 0, 0.15),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 0 12px rgba(255, 255, 255, 0.15);
+  color: var(--color-text);
+}
+
+/* Buttons — glass-ui dark pattern */
+.btn,
+.cbi-button {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.06) 25%,
+    rgba(240, 248, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.05) 75%,
+    rgba(230, 240, 255, 0.06) 100%
+  );
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.30),
+    0 1px 4px rgba(0, 0, 0, 0.15),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 0 12px rgba(255, 255, 255, 0.15);
+
+  &:hover {
+    opacity: 0.90;
+    background-color: transparent;
+  }
+
+  &:active {
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.30),
+      inset 0 1px 2px rgba(0, 0, 0, 0.20);
+  }
+}
+
+.cbi-button-negative,
+.cbi-button-remove,
+.cbi-button-reset {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 69, 58, 0.12) 0%,
+    rgba(255, 69, 58, 0.08) 50%,
+    rgba(255, 69, 58, 0.10) 100%
+  );
+  background-color: transparent;
+  color: var(--color-danger);
+  border-color: rgba(255, 69, 58, 0.25);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.30),
+    0 1px 4px rgba(0, 0, 0, 0.15),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.08),
+    inset 0 0 8px rgba(255, 255, 255, 0.06);
+
+  &:hover {
+    opacity: 0.90;
+    background-color: transparent;
+  }
+
+  &:active {
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.30),
+      inset 0 1px 2px rgba(0, 0, 0, 0.20);
+  }
+}
+
+/* Sidebar */
+#sidebar {
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 20%,
+    rgba(240, 248, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.06) 70%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  background-color: rgba(38, 38, 42, 0.55);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 12px rgba(255, 255, 255, 0.06);
+}
+
+/* Header bar */
+#header {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.20),
+    0 1px 4px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 8px rgba(255, 255, 255, 0.06);
+}
+
+/* Page actions bar */
+.cbi-page-actions {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.20),
+    0 1px 4px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 8px rgba(255, 255, 255, 0.06);
+}
+
+/* Nav hover & active */
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--color-text);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.30),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 0 8px rgba(255, 255, 255, 0.08);
+}
+
+/* Sub-item active — slider handles highlight */
+.nav-sub .nav-item.active {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Sliding selector — dark glass */
+.nav-sub .nav-slider {
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.20),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 4px rgba(255, 255, 255, 0.03);
+}
+
+/* Header tabs */
+.header-tab {
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-text);
+  }
+  &.active {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Tab slider — dark glass */
+.tab-slider {
+  background: rgba(255, 255, 255, 0.10);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.30),
+    inset 0 1px 2px rgba(255, 255, 255, 0.10),
+    inset 0 0 8px rgba(255, 255, 255, 0.06);
+}
+
+/* Sub-nav bar */
+#header-sub {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.20),
+    0 1px 4px rgba(0, 0, 0, 0.10),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12) inset,
+    0 0 12px rgba(255, 255, 255, 0.15) inset;
+}
+
+.sub-tab {
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &.active {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Header glass pills */
+.header-title,
+#status-indicators,
+.header-actions {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.25),
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Theme toggle */
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-toggle-float {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 1px 6px rgba(255, 255, 255, 0.12);
+}
+
+/* Tabs */
+.cbi-tabmenu {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.20),
+    0 1px 4px rgba(0, 0, 0, 0.10),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 0 12px rgba(255, 255, 255, 0.15);
+
+  li {
+    a:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    &.cbi-tab a {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.30),
+        inset 0 1px 2px rgba(255, 255, 255, 0.12),
+        inset 0 0 8px rgba(255, 255, 255, 0.08);
+    }
+  }
+}
+
+/* Section fold button */
+.cbi-section.fade-in .cbi-title > div:last-child span:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Table row hover */
+table tbody tr:hover td,
+.table .tr:hover .td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Pre / code */
+pre,
+#syslog {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Alert colors adjusted for dark */
+.alert-message,
+.cbi-section-error {
+  background: rgba(100, 210, 255, 0.08);
+  border-color: rgba(100, 210, 255, 0.18);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 6px rgba(255, 255, 255, 0.04);
+}
+
+.alert-message.notice,
+.alert-message.info {
+  background: rgba(100, 210, 255, 0.10);
+  border-color: rgba(100, 210, 255, 0.25);
+}
+
+.alert-message.warning {
+  background: rgba(255, 214, 10, 0.10);
+  border-color: rgba(255, 214, 10, 0.25);
+}
+
+.alert-message.error,
+.cbi-section-error {
+  background: rgba(255, 69, 58, 0.10);
+  border-color: rgba(255, 69, 58, 0.25);
+}
+
+.alert-message.success {
+  background: rgba(48, 209, 88, 0.10);
+  border-color: rgba(48, 209, 88, 0.25);
+}
+
+/* Diagnostics & file browser in dark */
+#diag-rc-output,
+.cbi-filebrowser {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 6px rgba(255, 255, 255, 0.04);
+}
+
+/* Ifacebox zone header in dark — slightly brighter tint */
+.ifacebox-head[style*="background-color"] {
+  background-color: rgba(var(--zone-color-rgb), 0.20) !important;
+  border-bottom-color: rgba(var(--zone-color-rgb), 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Zone badges in dark — tint zone color instead of opaque background */
+.zonebadge[style*="background-color"] {
+  background-color: rgba(var(--zone-color-rgb), 0.25) !important;
+  border-color: rgba(var(--zone-color-rgb), 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 4px rgba(255, 255, 255, 0.03);
+}
+
+.zonebadge {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 4px rgba(255, 255, 255, 0.03);
+}
+
+/* Ifacebox in dark */
+.ifacebadge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 4px rgba(255, 255, 255, 0.03);
+}
+
+/* Port grid boxes in dark — glass-ui dark card */
+div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.07) 25%,
+    rgba(240, 248, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    rgba(230, 240, 255, 0.07) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.20),
+    0 1px 4px rgba(0, 0, 0, 0.10),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12) inset,
+    0 0 12px rgba(255, 255, 255, 0.15) inset !important;
+}
+
+/* Network status table badges in dark */
+.network-status-table .ifacebox-body .ifacebadge {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Dropdown open items hover */
+.cbi-dropdown[open] > ul.dropdown > li:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Progressbar */
+.cbi-progressbar {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.06);
+
+  > div {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--color-primary-rgb), 0.65) 0%,
+      rgba(var(--color-primary-rgb), 0.50) 50%,
+      rgba(var(--color-primary-rgb), 0.60) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 0 6px rgba(255, 255, 255, 0.06);
+  }
+
+  &::after {
+    color: var(--color-text);
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.40);
+  }
+}
+
+/* Ifacebox-body itemlist labels */
+.ifacebox-body > span > .nowrap > strong {
+  color: var(--color-text-tertiary);
+}
+
+/* UCI Changes dialog in dark */
+.uci-change-legend-label {
+  > ins {
+    background-color: rgba(48, 209, 88, 0.30);
+    border-color: rgba(48, 209, 88, 0.50);
+  }
+  > del {
+    background-color: rgba(255, 69, 58, 0.30);
+    border-color: rgba(255, 69, 58, 0.50);
+  }
+  > var {
+    background-color: rgba(100, 210, 255, 0.25);
+    border-color: rgba(100, 210, 255, 0.40);
+  }
+}
+
+.uci-change-list {
+  ins {
+    background-color: rgba(48, 209, 88, 0.12);
+    border-color: rgba(48, 209, 88, 0.25);
+  }
+  del {
+    background-color: rgba(255, 69, 58, 0.12);
+    border-color: rgba(255, 69, 58, 0.25);
+  }
+  var {
+    background-color: rgba(100, 210, 255, 0.10);
+    border-color: rgba(100, 210, 255, 0.18);
+  }
+}
+
+/* Selection */
+::selection {
+  background: rgba(var(--color-primary-rgb), 0.35);
+}
+
+/* ==========================================================================
+   Liquid Glass — dark material
+   --------------------------------------------------------------------------
+   Liquid Glass is transparent: the same geometry as light mode, but the
+   tint, washes, rims and shadows are re-tuned for a smoked pane. These
+   rules sit at the end of dark.css (which is injected after cascade.css),
+   so they win over the legacy dark rules above without !important.
+   ========================================================================== */
+
+:root {
+  /* Colourful dark backdrop — dark glass needs light behind it too */
+  --bg-gradient:
+    radial-gradient(1200px 820px at 6% -8%, rgba(46, 104, 255, 0.72) 0%, rgba(46, 104, 255, 0) 62%),
+    radial-gradient(1000px 760px at 98% 2%, rgba(176, 66, 228, 0.60) 0%, rgba(176, 66, 228, 0) 60%),
+    radial-gradient(920px 720px at 80% 102%, rgba(28, 200, 188, 0.42) 0%, rgba(28, 200, 188, 0) 62%),
+    linear-gradient(158deg, #07080d 0%, #10121b 46%, #0a0b11 100%);
+
+  --lg-wash-1: rgba(255, 255, 255, 0.15);
+  --lg-wash-2: rgba(255, 255, 255, 0.05);
+  --lg-wash-3: rgba(255, 255, 255, 0);
+  --lg-wash-4: rgba(255, 255, 255, 0.02);
+  --lg-sheen-a: rgba(255, 255, 255, 0.10);
+  --lg-sheen-b: rgba(255, 255, 255, 0.02);
+  --lg-sheen-c: rgba(255, 255, 255, 0.06);
+  --lg-spot: rgba(255, 255, 255, 0.10);
+
+  --lg-hairline: rgba(255, 255, 255, 0.16);
+  --lg-rim-1: rgba(255, 255, 255, 0.42);
+  --lg-rim-2: rgba(255, 255, 255, 0.10);
+  --lg-rim-side: rgba(255, 255, 255, 0.08);
+  --lg-inner-light: rgba(255, 255, 255, 0.16);
+  --lg-inner-shade: rgba(0, 0, 0, 0.34);
+  --lg-drop-1: rgba(0, 0, 0, 0.58);
+  --lg-drop-2: rgba(0, 0, 0, 0.32);
+
+  --lg-surface: rgba(30, 32, 40, 0.80);
+  --lg-surface-strong: rgba(34, 36, 45, 0.90);
+  --lg-field: rgba(255, 255, 255, 0.06);
+  --lg-chrome: rgba(22, 24, 31, 0.70);
+  --lg-tint-clear: rgba(255, 255, 255, 0.07);
+  --lg-ambient-1: rgba(96, 150, 255, 0.30);
+  --lg-ambient-2: rgba(190, 100, 255, 0.22);
+  --lg-sat: 180%;
+  --lg-bright: 1.10;
+}
+
+/* Sidebar */
+#sidebar {
+  background-color: var(--lg-chrome);
+  background-image: linear-gradient(
+    180deg,
+    var(--lg-wash-1) 0%,
+    var(--lg-wash-2) 22%,
+    var(--lg-wash-3) 58%,
+    var(--lg-wash-4) 100%
+  );
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    inset 1px 0 0 var(--lg-rim-side),
+    inset -1px 0 0 var(--lg-rim-side),
+    inset 0 26px 52px -34px var(--lg-inner-light),
+    inset 0 -30px 56px -40px var(--lg-inner-shade),
+    0 24px 64px -24px var(--lg-drop-1),
+    0 4px 12px -4px var(--lg-drop-2);
+}
+
+/* Header */
+#header {
+  background-color: var(--glass-bg);
+  background-image:
+    linear-gradient(180deg, var(--lg-wash-1) 0%, var(--lg-wash-2) 26%, var(--lg-wash-3) 70%, var(--lg-wash-4) 100%),
+    linear-gradient(120deg, var(--lg-sheen-a) 0%, var(--lg-sheen-b) 40%, var(--lg-wash-3) 70%, var(--lg-sheen-c) 100%);
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    inset 0 18px 34px -26px var(--lg-inner-light),
+    0 16px 40px -18px var(--lg-drop-1),
+    0 3px 10px -4px var(--lg-drop-2);
+}
+
+#header.lg-scrolled {
+  background-color: var(--glass-bg-strong);
+}
+
+.header-title,
+#status-indicators,
+.header-actions {
+  background-color: var(--lg-tint-clear);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 14px -8px rgba(0, 0, 0, 0.6);
+}
+
+#header-sub {
+  background-color: var(--glass-bg);
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    0 14px 34px -16px var(--lg-drop-1);
+}
+
+.tab-slider {
+  background-color: rgba(255, 255, 255, 0.16);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04));
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 8px 18px -8px rgba(0, 0, 0, 0.65);
+}
+
+/* Content panes */
+.cbi-section {
+  background-color: var(--lg-surface);
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    inset 1px 0 0 var(--lg-rim-side),
+    inset -1px 0 0 var(--lg-rim-side),
+    inset 0 22px 44px -30px var(--lg-inner-light),
+    inset 0 -24px 44px -30px var(--lg-inner-shade),
+    0 18px 48px -20px var(--lg-drop-1),
+    0 3px 10px -3px var(--lg-drop-2);
+}
+
+.cbi-page-actions {
+  background-color: var(--glass-bg);
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    0 18px 44px -22px var(--lg-drop-1);
+}
+
+/* Inputs */
+.cbi-input-text,
+.cbi-input-password,
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="email"],
+textarea,
+select {
+  background-color: rgba(26, 28, 36, 0.55);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0) 100%);
+  color: var(--color-text);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 2px 8px rgba(0, 0, 0, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.22);
+
+  &::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  &:focus {
+    background-color: rgba(34, 36, 46, 0.72);
+    border-color: rgba(var(--color-primary-rgb), 0.60);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 0 0 3px rgba(var(--color-primary-rgb), 0.22),
+      0 6px 18px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus,
+  &:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px rgba(28, 30, 38, 0.94) inset;
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+  }
+}
+
+/* Light chevron for dark selects */
+select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7c7cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+}
+
+/* Buttons */
+.btn,
+.cbi-button {
+  background-color: rgba(255, 255, 255, 0.10);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: var(--color-text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 26px -14px rgba(0, 0, 0, 0.72),
+    0 2px 6px -3px rgba(0, 0, 0, 0.40);
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.40),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      0 16px 34px -16px rgba(0, 0, 0, 0.80);
+  }
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 3px 8px -4px rgba(0, 0, 0, 0.50);
+  }
+}
+
+.btn.primary,
+.cbi-button-action,
+.cbi-button-apply,
+.cbi-button-positive,
+.cbi-button-save,
+.cbi-button-reload,
+.cbi-button[value="Submit"],
+.cbi-button[value="Upload"],
+.cbi-button[value$="Apply"] {
+  background-color: rgba(var(--color-primary-rgb), 0.24);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #8fc2ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 28px -14px rgba(var(--color-primary-rgb), 0.55),
+    0 2px 6px -3px rgba(0, 0, 0, 0.40);
+}
+
+.cbi-button-negative,
+.cbi-button-remove,
+.cbi-button-reset {
+  background-color: rgba(255, 69, 58, 0.20);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: var(--color-danger);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 28px -14px rgba(255, 69, 58, 0.45),
+    0 2px 6px -3px rgba(0, 0, 0, 0.40);
+}
+
+.cbi-button-neutral,
+.cbi-button-link,
+.cbi-button-edit,
+.cbi-button-find,
+.cbi-button-add,
+.cbi-button-download,
+.cbi-button-up,
+.cbi-button-down {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Popovers */
+.cbi-dropdown[open] > ul.dropdown {
+  background-color: var(--glass-bg-strong);
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    0 24px 56px -20px rgba(0, 0, 0, 0.75),
+    0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected],
+.cbi-dropdown[open] > ul.dropdown > li:hover {
+  background: rgba(var(--color-primary-rgb), 0.22);
+}
+
+/* Modal */
+#modal_overlay {
+  background: rgba(4, 6, 12, 0.55);
+}
+
+#modal_overlay > .modal,
+.modal {
+  background-color: var(--glass-bg-strong);
+  background-image: linear-gradient(180deg, var(--lg-wash-1) 0%, var(--lg-wash-2) 22%, var(--lg-wash-3) 62%, var(--lg-wash-4) 100%);
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    0 40px 90px -30px rgba(0, 0, 0, 0.80),
+    0 10px 24px -10px rgba(0, 0, 0, 0.60);
+}
+
+/* Login sheet */
+.login-card {
+  background-color: var(--glass-bg-strong);
+  background-image: linear-gradient(180deg, var(--lg-wash-1) 0%, var(--lg-wash-2) 22%, var(--lg-wash-3) 62%, var(--lg-wash-4) 100%);
+  border-color: var(--lg-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-1),
+    inset 0 -1px 0 var(--lg-rim-2),
+    inset 0 30px 60px -40px var(--lg-inner-light),
+    0 32px 80px -30px rgba(0, 0, 0, 0.80);
+}
+
+.login-form .login-field input {
+  background-color: rgba(26, 28, 36, 0.55);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.login-btn {
+  background-color: rgba(var(--color-primary-rgb), 0.24);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--color-text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 16px 36px -18px rgba(var(--color-primary-rgb), 0.55);
+}
+
+/* Tabs and tables */
+.tabs,
+.cbi-tabmenu {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.tabs > li.active,
+.cbi-tabmenu > li.active {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.table .tr:first-child .th,
+.cbi-section-table-titles .th {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.table .tr:hover > .td,
+.cbi-section-table .tr:hover > .td {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cbi-rowstyle-2 {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* Checkbox / radio on dark */
+input[type='checkbox']::before,
+input[type='radio']::before {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.alert-message.warning { background: rgba(255, 196, 90, 0.16); }
+.alert-message.error { background: rgba(255, 69, 58, 0.18); }
+.alert-message.success { background: rgba(48, 209, 88, 0.16); }
+.alert-message.notice,
+.alert-message.info { background: rgba(var(--color-primary-rgb), 0.18); }
+
+/* Ambient blooms are dimmer on dark */
+#bg-wrap::after {
+  opacity: 0.55;
+}
+
+/* Dark compound overrides — bootstrap's page-action selectors are more
+   specific than a bare .cbi-button, so restate the tinted groups here. */
+.btn.primary,
+.cbi-button-action,
+.cbi-button-action.important,
+.cbi-button-apply,
+.cbi-page-actions .cbi-button-apply,
+.cbi-button-reload,
+.cbi-page-actions .cbi-button-reload,
+.cbi-button[value="Submit"],
+.cbi-button[value="Upload"],
+.cbi-button[value$="Apply"] {
+  background-color: rgba(var(--color-primary-rgb), 0.24);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #8fc2ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 28px -14px rgba(var(--color-primary-rgb), 0.55),
+    0 2px 6px -3px rgba(0, 0, 0, 0.40);
+}
+
+.cbi-button-positive,
+.cbi-button-positive.important,
+.cbi-button-save,
+.cbi-page-actions .cbi-button-save {
+  background-color: rgba(48, 209, 88, 0.22);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #62e08a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 28px -14px rgba(48, 209, 88, 0.45),
+    0 2px 6px -3px rgba(0, 0, 0, 0.40);
+}
+
+.cbi-button-negative,
+.cbi-button-negative.important,
+.cbi-button-remove,
+.cbi-button-reset,
+.cbi-section-remove .cbi-button {
+  background-color: rgba(255, 69, 58, 0.22);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0) 100%);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: var(--color-danger);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 28px -14px rgba(255, 69, 58, 0.42),
+    0 2px 6px -3px rgba(0, 0, 0, 0.40);
+}
+
+.cbi-section-actions .cbi-button,
+.cbi-section-actions .cbi-button-edit,
+.td.cbi-section-actions > * > .cbi-button {
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Dark legibility pass
+   The light stylesheet paints a white-ish text ramp (labels #404040, fields
+   rgba(255,255,255,.44)) that out-specifies the earlier dark rules. These
+   final overrides guarantee readable content on the smoked material.
+   ========================================================================== */
+
+.cbi-value-title,
+.cbi-value-title label,
+.cbi-value label,
+.cbi-value > label,
+.form-label {
+  color: var(--color-text) !important;
+}
+
+.cbi-value-description,
+.cbi-help,
+.cbi-value-field .cbi-value-description,
+.cbi-section-description {
+  color: rgba(235, 238, 245, 0.62) !important;
+}
+
+.cbi-value-field .cbi-input-text,
+.cbi-value-field .cbi-input-password,
+.cbi-value-field input[type="text"],
+.cbi-value-field input[type="password"],
+.cbi-value-field input[type="number"],
+.cbi-value-field input[type="url"],
+.cbi-value-field input[type="email"],
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="email"],
+textarea {
+  background-color: rgba(24, 26, 33, 0.60) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0) 100%) !important;
+  color: var(--color-text) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 2px 8px rgba(0, 0, 0, 0.34),
+    0 1px 2px rgba(0, 0, 0, 0.24) !important;
+}
+
+select {
+  background-color: rgba(24, 26, 33, 0.60) !important;
+  color: var(--color-text) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.cbi-value-field .cbi-input-text:focus,
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  background-color: rgba(36, 38, 48, 0.78) !important;
+  border-color: rgba(var(--color-primary-rgb), 0.60) !important;
+}
+
+/* Cards keep a faint top light, not the light sheet's white wash */
+.cbi-section {
+  background-image:
+    radial-gradient(720px 460px at 4% -24%, rgba(70, 120, 255, 0.09) 0%, rgba(70, 120, 255, 0) 70%),
+    radial-gradient(680px 420px at 96% -20%, rgba(255, 110, 170, 0.07) 0%, rgba(255, 110, 170, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.012) 18%, rgba(255, 255, 255, 0) 46%) !important;
+}
+
+/* Table header band */
+.table .tr:first-child .th,
+.cbi-section-table-titles .th,
+thead th {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+  color: rgba(235, 238, 245, 0.68) !important;
+}
+
+.table .td,
+.cbi-section-table .td {
+  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Alerts: dark card + accent rail + light text */
+.alert-message {
+  background: rgba(30, 32, 41, 0.84) !important;
+  background-image: none !important;
+  color: var(--color-text) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  border-left-width: 3px !important;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.10),
+    inset 0 1px 1px rgba(255, 255, 255, 0.10),
+    0 12px 28px -18px rgba(0, 0, 0, 0.70) !important;
+}
+
+.alert-message.warning { border-left-color: #f0a020 !important; }
+.alert-message.error { border-left-color: #ff453a !important; }
+.alert-message.success { border-left-color: #30d158 !important; }
+.alert-message.notice,
+.alert-message.info { border-left-color: var(--color-primary) !important; }
+
+/* Buttons — pin material + text so the light gradients cannot leak */
+.cbi-button-apply,
+.cbi-button-action,
+.cbi-button-positive,
+.cbi-button-positive.important,
+.cbi-page-actions .cbi-button-apply {
+  background-color: rgba(0, 122, 255, 0.26) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0) 100%) !important;
+  color: #9ecbff !important;
+  border-color: rgba(120, 190, 255, 0.34) !important;
+}
+
+.cbi-button-save,
+.cbi-page-actions .cbi-button-save,
+.cbi-button-positive {
+  background-color: rgba(48, 209, 88, 0.24) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0) 100%) !important;
+  color: #7deba3 !important;
+  border-color: rgba(120, 235, 160, 0.30) !important;
+}
+
+.cbi-button-negative,
+.cbi-button-negative.important,
+.cbi-button-remove,
+.cbi-button-reset,
+.cbi-section-remove .cbi-button {
+  background-color: rgba(255, 69, 58, 0.24) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0) 100%) !important;
+  color: #ff8a82 !important;
+  border-color: rgba(255, 130, 120, 0.30) !important;
+}
+
+.cbi-button-neutral,
+.cbi-button {
+  color: var(--color-text) !important;
+}
+
+/* Segmented tabs / breadcrumb text */
+.tab-slider,
+.tabs,
+.cbi-tabmenu li a {
+  color: rgba(235, 238, 245, 0.72) !important;
+}
+
+.tab-slider li.active a,
+.cbi-tabmenu li.active a {
+  color: var(--color-text) !important;
+}
+
+/* Bootstrap's adjacent-sibling rule repaints Save white even on dark */
+.cbi-page-actions .cbi-button-apply + .cbi-button-save,
+.cbi-page-actions .cbi-button-negative + .cbi-button-save,
+.cbi-page-actions .cbi-button-apply + .cbi-button-positive {
+  background-color: rgba(48, 209, 88, 0.24) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0) 100%) !important;
+  border-color: rgba(120, 235, 160, 0.30) !important;
+  color: #7deba3 !important;
+}

@@ -723,6 +723,10 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
   border-radius: 9999px !important;
   height: 22px !important;
   border: 0.5px solid rgba(0,0,0,0.04) !important;
+  /* 进度值可能 >100%（例如 qmodem 的 111% 信号强度），内层 div 的
+     style="width:111%" 会直接冲出圆角胶囊。裁掉溢出部分即可，
+     不改数值本身，管理页仍显示真实百分比。 */
+  overflow: hidden !important;
 }
 .cbi-progressbar > div {
   border-radius: 9999px !important;
@@ -942,10 +946,17 @@ pre { border-radius: 10px !important; background: rgba(0,0,0,0.04) !important; b
    PART 6 — Dropdown & Tooltip layering
    ========================================================================== */
 
-/* --- 6.0 global host-rung tokens (ideally move to the file-top :root) --- */
+/* --- 6.0 global host-rung tokens ---------------------------------------
+   托盘必须夹在「固定外壳」和「普通卡片」之间：
+     卡片/表格默认 z:auto → 0
+     侧栏 300、顶栏与子导航 400（固定层，永远压在内容之上）
+   这里取 250：高于所有同级卡片，又低于侧栏和顶栏。
+   之前是 950 / 1150，比 400 还高，结果鼠标停在表格里的 cbi-tooltip 上
+   时，:has() 会把整个 .cbi-section 卡片提到 950，白底直接盖住
+   #header-sub 的标签条（就是「防火墙」只剩一个「防」字的那个现象）。 --- */
 :root {
-  --z-host-tooltip: 950;
-  --z-host-dropdown: 1150;
+  --z-host-tooltip: 250;
+  --z-host-dropdown: 250;
 }
 
 /* --- 6.1 kill retained animation transform ----------------------------- */
@@ -976,7 +987,8 @@ pre { border-radius: 10px !important; background: rgba(0,0,0,0.04) !important; b
 }
 .zonebadge .cbi-tooltip > * { position: relative; z-index: 2; }
 
-/* --- 6.3 promote the HOST of a hovered tooltip to the 950 rung ---------
+/* --- 6.3 promote the HOST of a hovered tooltip to the --z-host-tooltip rung
+   (250 = above peer cards, below the fixed chrome at 300/400) -----------
    list = every glass element that can form a stacking context
    (backdrop-filter / transform) plus table primitives .tr/.td/.table,
    which is what firewall rule-table row tooltips depend on. --- */
@@ -1002,11 +1014,13 @@ pre { border-radius: 10px !important; background: rgba(0,0,0,0.04) !important; b
   isolation: isolate;
 }
 
-/* --- 6.4 open dropdown: official 1100, host one rung higher (1150) ----- */
+/* --- 6.4 open dropdown: same rung idea, keep it under the fixed chrome --
+   上游给下拉是 1100，但这里必须低于 #header/#header-sub 的 400，
+   否则在页面上滚动后打开下拉，列表会把子导航条盖住。 --------------- */
 .cbi-dropdown.cbi-dropdown-open,
 .cbi-dropdown[open] {
   position: relative;
-  z-index: 1100 !important;
+  z-index: var(--z-host-dropdown) !important;
 }
 .cbi-dropdown[open] > ul.dropdown {
   z-index: 1100 !important;

@@ -343,8 +343,13 @@
         <form class="login-form" id="login-form" method="post">
           <div class="login-field">
             <label for="luci_username">{{ _('Username') }}</label>
+            {#
+              duser 由 luci-base dispatcher 固定注入 'root'，会导致首次进入就预填 root。
+              这里改用 fuser（登录失败时是用户刚提交的用户名）：
+              首次进入为空，登录失败后回显用户输入，避免重复输入。
+            #}
             <input type="text" id="luci_username" name="luci_username"
-                   value="{{ entityencode(duser ?? '', true) }}"
+                   value="{{ entityencode(fuser ?? '', true) }}"
                    autocomplete="username"
                    autofocus>
           </div>

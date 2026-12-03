@@ -74,12 +74,21 @@ jobs:
           echo "$APK_SEC_KEY" > dist/apk_staging/glass-apk.rsa
           chmod 600 dist/apk_staging/glass-apk.rsa
 
-          # Generate and sign packages.adb using the same Alpine container
+          # Generate and sign packages.adb using the same Alpine container.
+          # apk mkndx requires apk-tools v3; install apk-tools3 if the
+          # image still ships apk-tools 2.x.
           docker run --rm \
             -v "$PWD/dist/apk_staging:/repo" \
             alpine:latest sh -c "
+              set -e
               cd /repo
-              apk mkndx --allow-untrusted \
+              if apk mkndx --help >/dev/null 2>&1; then
+                APK=apk
+              else
+                apk add --no-cache apk-tools3 >/dev/null
+                APK=apk3
+              fi
+              \$APK mkndx --allow-untrusted \
                 --sign-key /repo/glass-apk.rsa \
                 -o packages.adb \
                 *.apk 2>&1

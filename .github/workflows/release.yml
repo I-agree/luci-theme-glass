@@ -75,19 +75,35 @@ jobs:
           chmod 600 dist/apk_staging/glass-apk.rsa
 
           # Generate and sign packages.adb using the same Alpine container.
-          # apk mkndx requires apk-tools v3; install apk-tools3 if the
-          # image still ships apk-tools 2.x.
+          # apk mkndx requires apk-tools v3. Older Alpine images ship 2.x
+          # (no mkndx subcommand), and the installed v3 package does not
+          # necessarily provide a binary named `apk3`, so probe by version
+          # banner as well and re-probe after installing.
           docker run --rm \
             -v "$PWD/dist/apk_staging:/repo" \
             alpine:latest sh -c "
               set -e
               cd /repo
-              if apk mkndx --help >/dev/null 2>&1; then
-                APK=apk
-              else
-                apk add --no-cache apk-tools3 >/dev/null
-                APK=apk3
+              APK=
+              if apk --version 2>/dev/null | grep -q 'apk-tools 3'; then APK=apk; fi
+              if [ -z \$APK ] && apk help 2>/dev/null | grep -qi 'mkndx'; then APK=apk; fi
+              if [ -z \$APK ] && apk mkndx --help >/dev/null 2>&1; then APK=apk; fi
+              if [ -z \$APK ] && command -v apk3 >/dev/null 2>&1 && apk3 mkndx --help >/dev/null 2>&1; then APK=apk3; fi
+              if [ -z \$APK ]; then
+                echo '    apk-tools 3 not detected, attempting to install it' >&2
+                apk add --no-cache apk-tools3 >/dev/null 2>&1 || apk add --no-cache apk-tools >/dev/null 2>&1 || true
               fi
+              if [ -z \$APK ] && apk --version 2>/dev/null | grep -q 'apk-tools 3'; then APK=apk; fi
+              if [ -z \$APK ] && apk help 2>/dev/null | grep -qi 'mkndx'; then APK=apk; fi
+              if [ -z \$APK ] && apk mkndx --help >/dev/null 2>&1; then APK=apk; fi
+              if [ -z \$APK ] && command -v apk3 >/dev/null 2>&1 && apk3 mkndx --help >/dev/null 2>&1; then APK=apk3; fi
+              if [ -z \$APK ]; then
+                echo 'ERROR: this image only ships apk-tools 2.x, which has no mkndx.' >&2
+                echo '       Use alpine:3.23 or newer (apk-tools 3.x) for the index build.' >&2
+                apk --version >&2 || true
+                exit 1
+              fi
+              echo '    using apk-tools binary: '\$APK >&2
               \$APK mkndx --allow-untrusted \
                 --sign-key /repo/glass-apk.rsa \
                 -o packages.adb \

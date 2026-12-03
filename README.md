@@ -6,7 +6,7 @@ A glassmorphism theme for OpenWrt LuCI, inspired by Apple's visionOS and macOS. 
 
 ![License](https://img.shields.io/badge/license-GPL--3.0%20%2F%20Commercial-blue.svg)
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-23.05%2B-brightgreen.svg)
-![Version](https://img.shields.io/badge/version-1.1.6-orange.svg)
+![Version](https://img.shields.io/badge/version-1.1.8-orange.svg)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-yellow?style=flat&logo=buy-me-a-coffee)](https://buymeacoffee.com/I-agree)
 
 ## Screenshots
@@ -40,7 +40,7 @@ A glassmorphism theme for OpenWrt LuCI, inspired by Apple's visionOS and macOS. 
 - **Auto / Light / Dark mode** — Toggle in the header bar cycles through Auto (follows OS `prefers-color-scheme`), Light, and Dark. Works on every page including login. Saved to `localStorage` so it persists across sessions
 - **Dark mode glass** — Lower-opacity gradients (`rgba(255,255,255,0.05-0.08)`) with adjusted shadows
 - **Server-side default** — Set default mode via UCI config (`option mode 'dark'`, `'light'`, or `'normal'` for auto). The client-side toggle overrides this per browser
-- **Accent color config** — Primary color, blur radius, and glass transparency are adjustable via UCI
+- **Accent color config** — Primary / dark primary color, blur radius and glass transparency are adjustable in the settings page or via UCI, and are applied consistently to panels, popovers, inputs and accent-tinted elements
 - **Custom wallpapers** — Drop an image or video into the background folder. It shows through all glass panels
 
 ### Layout
@@ -52,7 +52,7 @@ A glassmorphism theme for OpenWrt LuCI, inspired by Apple's visionOS and macOS. 
 - **Full LuCI coverage** — Styles all CBI components: sections, tables, forms, dropdowns, checkboxes, textareas, progress bars, tooltips, modals, tab menus
 - **Page-specific fixes** — Overrides inline CSS from LuCI view JS (package manager layout, port status grid, network status cards)
 - **OpenWrt 23.05+** — Uses ucode `.ut` templates
-- **No dependencies** — Pure CSS, no JS frameworks
+- **No CSS framework** — Plain CSS only. The optional mascot widget bundles GSAP internally; nothing else is loaded from a CDN
 
 ## Installation
 
@@ -63,8 +63,8 @@ Add the repository to get updates via the package manager. Both opkg and apk fee
 **OpenWrt 24.10 and earlier (opkg):**
 ```sh
 # First install: fetch signing public key (one-time)
-wget -O /etc/opkg/keys/ef97c468af77cea1 \
-  https://raw.githubusercontent.com/I-agree/luci-theme-glass/main/root/etc/opkg/keys/ef97c468af77cea1
+wget -O /etc/opkg/keys/bf70cae0fe50d21c \
+  https://raw.githubusercontent.com/I-agree/luci-theme-glass/main/root/etc/opkg/keys/bf70cae0fe50d21c
 
 # Add feed and install
 echo "src/gz glass https://I-agree.github.io/luci-theme-glass/packages" >> /etc/opkg/customfeeds.conf
@@ -134,7 +134,7 @@ config global
     option blur '20'
     option transparency '0.72'
     option blur_dark '25'
-    option transparency_dark '0.30'
+    option transparency_dark '0.55'
 ```
 
 | Option | Default | Description |
@@ -145,13 +145,13 @@ config global
 | `blur` | `20` | Backdrop blur in px (light mode) |
 | `transparency` | `0.72` | Glass panel opacity 0-1 (light mode) |
 | `blur_dark` | `25` | Backdrop blur in px (dark mode) |
-| `transparency_dark` | `0.30` | Glass panel opacity 0-1 (dark mode) |
+| `transparency_dark` | `0.55` | Glass panel opacity 0-1 (dark mode) |
 
 ### Custom wallpapers
 
-Place a file named `bg.*` in `/www/luci-static/glass/background/` on the router.
+Place a file named exactly `bg.<ext>` in `/www/luci-static/glass/background/` on the router. Any other file name in that folder is ignored by the theme.
 
-Supported: `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.mp4`, `.webm`
+Supported: `bg.jpg`, `bg.jpeg`, `bg.png`, `bg.gif`, `bg.webp`, `bg.mp4`, `bg.webm` (images win over videos when several exist)
 
 The background shows through all glass panels.
 

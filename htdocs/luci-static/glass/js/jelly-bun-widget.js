@@ -454,9 +454,8 @@ if (!gsap) {
     var linkTipEnabled = opts.linkTip === true;
     var secretEnabled = opts.secretChannel !== false;
     var secretText = opts.secretText || "恭喜你发现秘密通道";
-    var secretLinkText = opts.secretLinkText || "关注公众号";
-    var secretLinkUrl =
-      opts.secretLinkUrl || "https://www.qijishow.com/Brand/Brand72/index";
+    var secretLinkText = opts.secretLinkText || "";
+    var secretLinkUrl = opts.secretLinkUrl || "";
     var secretDuration =
       typeof opts.secretDuration === "number" ? opts.secretDuration : 10000;
     var siteTipEnabled = opts.siteTip !== false;
@@ -668,15 +667,20 @@ if (!gsap) {
       bubbleOwner = "secret";
       if (bubbleTimer) clearTimeout(bubbleTimer);
 
-      bubble.textContent = secretText + "“";
-      var link = document.createElement("a");
-      link.href = secretLinkUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = secretLinkText;
-      bubble.appendChild(link);
-      bubble.appendChild(document.createTextNode("”"));
-      bubble.classList.add("is-link");
+      if (secretLinkUrl && secretLinkText) {
+        bubble.textContent = secretText + "“";
+        var link = document.createElement("a");
+        link.href = secretLinkUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = secretLinkText;
+        bubble.appendChild(link);
+        bubble.appendChild(document.createTextNode("”"));
+        bubble.classList.add("is-link");
+      } else {
+        /* No promotion link by default -- the easter egg stays self contained. */
+        bubble.textContent = secretText;
+      }
       revealBubble(secretDuration);
     }
 
@@ -1303,7 +1307,7 @@ if (!gsap) {
       if (!siteTipEnabled || isInsideHost(event)) return;
       var target = event.target;
       if (!target || !target.closest) return;
-      var themeEl = target.closest("#theme-toggle-li, #top-theme-toggle");
+      var themeEl = target.closest("#theme-toggle, #theme-toggle-li, #top-theme-toggle");
       if (!themeEl || themeEl === siteTipHoverEl) return;
 
       if (siteTipHideTimer) {
@@ -1330,12 +1334,12 @@ if (!gsap) {
       if (!siteTipEnabled || isInsideHost(event)) return;
       var target = event.target;
       if (!target || !target.closest) return;
-      var leftEl = target.closest("#theme-toggle-li, #top-theme-toggle");
+      var leftEl = target.closest("#theme-toggle, #theme-toggle-li, #top-theme-toggle");
       if (!leftEl || leftEl !== siteTipHoverEl) return;
 
       var related = event.relatedTarget;
       var toEl = related && related.closest
-        ? related.closest("#theme-toggle-li, #top-theme-toggle")
+        ? related.closest("#theme-toggle, #theme-toggle-li, #top-theme-toggle")
         : null;
       if (toEl === leftEl) return;
 
@@ -1395,7 +1399,7 @@ if (!gsap) {
       var target = event.target;
       if (!target || !target.closest) return;
 
-      if (target.closest("#theme-toggle-li, #top-theme-toggle")) {
+      if (target.closest("#theme-toggle, #theme-toggle-li, #top-theme-toggle")) {
         window.setTimeout(function () {
           if (
             siteTipHoverEl &&

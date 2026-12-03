@@ -10,6 +10,8 @@ LUCI_TITLE:=Glass - Apple-inspired glassmorphism theme for LuCI
 LUCI_DEPENDS:=
 PKG_VERSION:=$(shell cat $(CURDIR)/ucode/template/themes/glass/version | tr -d '[:space:]')
 PKG_RELEASE:=1
+PKG_LICENSE:=GPL-3.0
+PKG_LICENSE_FILES:=LICENSE
 
 # Disable CSS minification (backdrop-filter can break with csstidy)
 CONFIG_LUCI_CSSTIDY:=

@@ -8,6 +8,15 @@ uci -q set luci.themes.Glass=/luci-static/glass
 
 uci -q commit luci
 
+# Up to 1.1.8 the shipped dark transparency (0.30) was never applied because the
+# published CSS ignored it; dark panels always rendered at 0.55. Now that the
+# setting works, migrate the old untouched default so upgrading users keep the
+# look they had instead of suddenly getting far more transparent panels.
+if [ "$(uci -q get glass.global.transparency_dark)" = "0.30" ]; then
+	uci -q set glass.global.transparency_dark='0.55'
+	uci -q commit glass
+fi
+
 # Clear LuCI caches (modulecache is a directory; indexcache files carry a suffix)
 rm -f /tmp/luci-indexcache.*
 rm -rf /tmp/luci-modulecache

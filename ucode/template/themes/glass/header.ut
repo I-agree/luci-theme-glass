@@ -52,6 +52,75 @@
   glass_transparency_dark = css_range(glass_transparency_dark, 0, 1, 0.30);
   glass_font_size         = css_range(glass_font_size, 8, 32, 14);
 
+  /* Derive the actual glass surface / accent tokens from the settings.
+     cascade.css and dark.css only consume CSS custom properties, so every
+     concrete value (panel opacity, blur radius, accent shades) has to be
+     built here. The defaults mirror the values the shipped CSS was designed
+     around; the try/catch keeps the page rendering if the helpers fail. */
+  let light_rgb = '0, 122, 255';
+  let light_mid = '#0066d6';
+  let light_low = '#004fad';
+  let light_low_rgb = '0, 100, 220';
+  let dark_rgb = '10, 132, 255';
+  let dark_mid = '#086ed6';
+  let dark_low = '#0659ad';
+  let dark_low_rgb = '6, 89, 173';
+
+  let light_bg = 'rgba(255, 255, 255, 0.72)';
+  let light_hover = 'rgba(255, 255, 255, 0.82)';
+  let light_strong = 'rgba(255, 255, 255, 0.85)';
+  let light_weak = 'rgba(255, 255, 255, 0.55)';
+
+  let dark_bg = 'rgba(38, 38, 42, 0.55)';
+  let dark_hover = 'rgba(38, 38, 42, 0.65)';
+  let dark_strong = 'rgba(38, 38, 42, 0.85)';
+  let dark_weak = 'rgba(38, 38, 42, 0.38)';
+
+  const hex_bytes = function(h) {
+    return [ hex(substr(h, 1, 2)), hex(substr(h, 3, 2)), hex(substr(h, 5, 2)) ];
+  };
+  const rgb_csv = function(p) {
+    return sprintf('%d, %d, %d', p[0], p[1], p[2]);
+  };
+  const shade_hex = function(h, k) {
+    const p = hex_bytes(h);
+    const one = function(n) {
+      const v = int(n * k);
+      return sprintf('%02x', v < 0 ? 0 : (v > 255 ? 255 : v));
+    };
+    return '#' + one(p[0]) + one(p[1]) + one(p[2]);
+  };
+  const glass_rgba = function(r, g, b, a) {
+    const v = a < 0 ? 0 : (a > 1 ? 1 : a);
+    return sprintf('rgba(%d, %d, %d, %.2f)', r, g, b, v);
+  };
+
+  try {
+    light_rgb     = rgb_csv(hex_bytes(glass_primary));
+    light_mid     = shade_hex(glass_primary, 0.84);
+    light_low     = shade_hex(glass_primary, 0.68);
+    light_low_rgb = rgb_csv(hex_bytes(light_low));
+    dark_rgb      = rgb_csv(hex_bytes(glass_dark_primary));
+    dark_mid      = shade_hex(glass_dark_primary, 0.84);
+    dark_low      = shade_hex(glass_dark_primary, 0.68);
+    dark_low_rgb  = rgb_csv(hex_bytes(dark_low));
+
+    /* Panel tiers derived from the configured opacity, so the whole UI scales
+       together: strong (popovers/modals), base (cards/sidebar), hover (raised
+       controls), weak (inputs/selects). */
+    light_bg     = glass_rgba(255, 255, 255, glass_transparency);
+    light_hover  = glass_rgba(255, 255, 255, glass_transparency + 0.10);
+    light_strong = glass_rgba(255, 255, 255, glass_transparency + 0.13);
+    light_weak   = glass_rgba(255, 255, 255, glass_transparency - 0.17);
+
+    dark_bg     = glass_rgba(38, 38, 42, glass_transparency_dark);
+    dark_hover  = glass_rgba(38, 38, 42, glass_transparency_dark + 0.10);
+    dark_strong = glass_rgba(38, 38, 42, glass_transparency_dark + 0.30);
+    dark_weak   = glass_rgba(38, 38, 42, glass_transparency_dark - 0.17);
+  } catch (e) {
+    /* keep the shipped defaults above */
+  }
+
   /* Read dark.css for inline injection */
   const dark_css = readfile('/www/luci-static/glass/css/dark.css');
 
@@ -97,25 +166,65 @@
     }
     :root {
       --color-primary: {{ glass_primary }};
+      --color-primary-rgb: {{ light_rgb }};
+      --color-primary-medium: {{ light_mid }};
+      --color-primary-low: {{ light_low }};
+      --color-primary-low-rgb: {{ light_low_rgb }};
+      --primary-color-high: {{ glass_primary }};
+      --primary-color-medium: {{ light_mid }};
+      --primary-color-low: {{ light_low }};
       --glass-blur: {{ glass_blur }}px;
-      --glass-bg: rgba(255, 255, 255, {{ glass_transparency }});
+      --glass-bg: {{ light_bg }};
+      --glass-bg-hover: {{ light_hover }};
+      --glass-bg-strong: {{ light_strong }};
+      --glass-bg-weak: {{ light_weak }};
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --color-primary: {{ glass_dark_primary }};
+        --color-primary-rgb: {{ dark_rgb }};
+        --color-primary-medium: {{ dark_mid }};
+        --color-primary-low: {{ dark_low }};
+        --color-primary-low-rgb: {{ dark_low_rgb }};
+        --primary-color-high: {{ glass_dark_primary }};
+        --primary-color-medium: {{ dark_mid }};
+        --primary-color-low: {{ dark_low }};
         --glass-blur: {{ glass_blur_dark }}px;
-        --glass-bg: rgba(38, 38, 42, {{ glass_transparency_dark }});
+        --glass-bg: {{ dark_bg }};
+        --glass-bg-hover: {{ dark_hover }};
+        --glass-bg-strong: {{ dark_strong }};
+        --glass-bg-weak: {{ dark_weak }};
       }
     }
     [data-theme="dark"] {
       --color-primary: {{ glass_dark_primary }};
+      --color-primary-rgb: {{ dark_rgb }};
+      --color-primary-medium: {{ dark_mid }};
+      --color-primary-low: {{ dark_low }};
+      --color-primary-low-rgb: {{ dark_low_rgb }};
+      --primary-color-high: {{ glass_dark_primary }};
+      --primary-color-medium: {{ dark_mid }};
+      --primary-color-low: {{ dark_low }};
       --glass-blur: {{ glass_blur_dark }}px;
-      --glass-bg: rgba(38, 38, 42, {{ glass_transparency_dark }});
+      --glass-bg: {{ dark_bg }};
+      --glass-bg-hover: {{ dark_hover }};
+      --glass-bg-strong: {{ dark_strong }};
+      --glass-bg-weak: {{ dark_weak }};
     }
     [data-theme="light"] {
       --color-primary: {{ glass_primary }};
+      --color-primary-rgb: {{ light_rgb }};
+      --color-primary-medium: {{ light_mid }};
+      --color-primary-low: {{ light_low }};
+      --color-primary-low-rgb: {{ light_low_rgb }};
+      --primary-color-high: {{ glass_primary }};
+      --primary-color-medium: {{ light_mid }};
+      --primary-color-low: {{ light_low }};
       --glass-blur: {{ glass_blur }}px;
-      --glass-bg: rgba(255, 255, 255, {{ glass_transparency }});
+      --glass-bg: {{ light_bg }};
+      --glass-bg-hover: {{ light_hover }};
+      --glass-bg-strong: {{ light_strong }};
+      --glass-bg-weak: {{ light_weak }};
     }
   </style>
   {% endif %}

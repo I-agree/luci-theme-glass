@@ -10,10 +10,21 @@
 
   /* Read theme config */
   let glass_mode = 'normal';
+  let glass_blur = 20;
+  let glass_blur_dark = 25;
   let cfg = cursor();
   if (access('/etc/config/glass')) {
-    glass_mode = cfg.get_first('glass', 'global', 'mode') ?? glass_mode;
+    glass_mode      = cfg.get_first('glass', 'global', 'mode')      ?? glass_mode;
+    glass_blur      = cfg.get_first('glass', 'global', 'blur')      ?? glass_blur;
+    glass_blur_dark = cfg.get_first('glass', 'global', 'blur_dark') ?? glass_blur_dark;
   }
+
+  const blur_range = function(v, fallback) {
+    const n = +v;
+    return (n >= 0 && n <= 50) ? n : fallback;
+  };
+  glass_blur      = blur_range(glass_blur, 20);
+  glass_blur_dark = blur_range(glass_blur_dark, 25);
 
   /* Read dark.css */
   const dark_css = readfile('/www/luci-static/glass/css/dark.css');
@@ -60,7 +71,16 @@
       pointer-events: none;
     }
   </style>
-  
+
+  <style>
+    :root { --glass-blur: {{ glass_blur }}px; }
+    @media (prefers-color-scheme: dark) {
+      :root { --glass-blur: {{ glass_blur_dark }}px; }
+    }
+    [data-theme="dark"] { --glass-blur: {{ glass_blur_dark }}px; }
+    [data-theme="light"] { --glass-blur: {{ glass_blur }}px; }
+  </style>
+
   <!-- 布局重构与液态彩虹玻璃光泽动效 CSS -->
   <style>
     .login-wrap {
@@ -349,6 +369,20 @@
                    {% if (field.autocomplete): %}autocomplete="{{ field.autocomplete }}"{% endif %}
                    {% if (field.required): %}required{% endif %}>
           </div>
+            {% endfor %}
+          {% endif %}
+
+          {% if (auth_html): %}
+          <div class="login-field login-auth-html">
+            {{ auth_html }}
+          </div>
+          {% endif %}
+
+          {% if (auth_assets): %}
+            {% for (let asset in auth_assets): %}
+              {% if (asset.type == 'script'): %}
+          <script src="{{ asset.src }}"></script>
+              {% endif %}
             {% endfor %}
           {% endif %}
 

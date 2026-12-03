@@ -26,6 +26,7 @@ return baseclass.extend({
 	netDevice: null,
 	netLabel: null,
 	netPending: false,
+	netRetryAt: 0,
 	linkSpeed: null,
 	numCores: 1,
 
@@ -97,7 +98,7 @@ return baseclass.extend({
 
 		/* Retry detection until a usable device is found (netPending guards
 		   against overlapping lookups); poll once it is resolved. */
-		if (!this.netDevice && !this.netPending) {
+		if (!this.netDevice && !this.netPending && Date.now() >= this.netRetryAt) {
 			this.netPending = true;
 			L.resolveDefault(callInterfaceDump(), []).then(function(ifaces) {
 				var wanDev = null;
@@ -159,7 +160,10 @@ return baseclass.extend({
 		var self = this;
 		L.resolveDefault(callDeviceStatus(devName), {}).then(function(dev) {
 			if (!dev) {
+				/* No usable device: back off instead of dumping the whole
+				   interface table on every 5s tick. */
 				self.netPending = false;
+				self.netRetryAt = Date.now() + 60000;
 				return;
 			}
 			var members = dev['bridge-members'];
@@ -172,6 +176,7 @@ return baseclass.extend({
 			}
 			if (!self.netDevice) {
 				self.netPending = false;
+				self.netRetryAt = Date.now() + 60000;
 				return;
 			}
 

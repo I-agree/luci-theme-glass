@@ -48,7 +48,7 @@ body {
 /* ---- Sidebar — dark glass ---- */
 #sidebar {
   background-image: linear-gradient(160deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.07) 20%, rgba(240,248,255,0.08) 45%, rgba(255,255,255,0.06) 70%, rgba(230,240,255,0.07) 100%) !important;
-  background-color: rgba(38,38,42,0.55) !important;
+  background-color: var(--glass-bg, rgba(38,38,42,0.55)) !important;
   border-color: rgba(255,255,255,0.14) !important;
   box-shadow: 0 8px 40px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.1), inset 0 0 12px rgba(255,255,255,0.06) !important;
 }
@@ -102,11 +102,11 @@ body {
 #status-indicators [data-indicator] { color: #aeaeb2 !important; }
 #status-indicators [data-indicator][data-level="warn"] { color: #FFD60A !important; }
 #status-indicators [data-indicator][data-level="crit"] { color: #FF453A !important; }
-#status-indicators [data-indicator][data-level="active"] { color: #0A84FF !important; }
+#status-indicators [data-indicator][data-level="active"] { color: var(--color-primary, #0A84FF) !important; }
 #status-indicators [data-indicator][data-level="busy"] { color: #BF5AF2 !important; }
 #status-indicators [data-indicator] + [data-indicator] { border-left-color: rgba(255,255,255,0.12) !important; }
 .header-actions [data-indicator] { color: #aeaeb2 !important; }
-.header-actions [data-indicator][data-style="active"] { color: #fff !important; background-color: #0A84FF !important; }
+.header-actions [data-indicator][data-style="active"] { color: #fff !important; background-color: var(--color-primary, #0A84FF) !important; }
 
 /* ---- Theme toggle — dark ---- */
 .theme-toggle { color: #aeaeb2 !important; }
@@ -129,7 +129,7 @@ body {
 
 /* ---- CBI Sections — dark glass ---- */
 .cbi-section {
-  background: rgba(38,38,42,0.55) !important;
+  background: var(--glass-bg, rgba(38,38,42,0.55)) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.2), 0 0 1px rgba(0,0,0,0.25) !important;
 }
@@ -166,10 +166,10 @@ body {
 
 /* Primary buttons — dark */
 .btn.primary, .cbi-button-action, .cbi-button-apply, .cbi-button-reload, .cbi-button-edit {
-  background-image: linear-gradient(135deg, rgba(10,132,255,0.15) 0%, rgba(10,132,255,0.1) 50%, rgba(10,132,255,0.12) 100%) !important;
+  background-image: linear-gradient(135deg, rgba(var(--color-primary-rgb, 10,132,255), 0.15) 0%, rgba(var(--color-primary-rgb, 10,132,255), 0.1) 50%, rgba(var(--color-primary-rgb, 10,132,255), 0.12) 100%) !important;
   background-color: transparent !important;
-  color: #0A84FF !important;
-  border-color: rgba(10,132,255,0.25) !important;
+  color: var(--color-primary, #0A84FF) !important;
+  border-color: rgba(var(--color-primary-rgb, 10,132,255), 0.25) !important;
 }
 /* Save buttons — dark */
 .cbi-button-positive, .cbi-button-save, .cbi-button-fieldadd, .cbi-button-add {
@@ -188,9 +188,9 @@ body {
 /* Important filled variants — dark */
 .btn.primary, .cbi-button-action.important, .cbi-page-actions .cbi-button-apply {
   background-image: none !important;
-  background-color: #0A84FF !important;
+  background-color: var(--color-primary, #0A84FF) !important;
   color: #fff !important;
-  border-color: #0A84FF !important;
+  border-color: var(--color-primary, #0A84FF) !important;
 }
 .cbi-button-positive.important, .cbi-page-actions .cbi-button-save {
   background-image: none !important;
@@ -207,19 +207,19 @@ body {
 
 /* ---- Inputs — dark ---- */
 input, textarea, select, .cbi-select, .cbi-dropdown:not(.btn):not(.cbi-button) {
-  background: rgba(44,44,46,0.55) !important;
+  background: var(--glass-bg, rgba(44,44,46,0.55)) !important;
   border-color: rgba(255,255,255,0.16) !important;
   color: #f5f5f7 !important;
 }
 input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focus {
-  border-color: #0A84FF !important;
-  box-shadow: 0 0 0 3px rgba(10,132,255,0.2) !important;
+  border-color: var(--color-primary, #0A84FF) !important;
+  box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 10,132,255), 0.2) !important;
 }
-.cbi-select { background: rgba(44,44,46,0.55) !important; }
-.cbi-select::before { background: rgba(44,44,46,0.55) !important; }
+.cbi-select { background: var(--glass-bg, rgba(44,44,46,0.55)) !important; }
+.cbi-select::before { background: var(--glass-bg, rgba(44,44,46,0.55)) !important; }
 .cbi-select select option { background: #2c2c2e !important; color: #f5f5f7 !important; }
 .cbi-select select option:hover { background: rgba(255,255,255,0.06) !important; }
-.cbi-select select option:checked { background: rgba(10,132,255,0.2) !important; color: #0A84FF !important; }
+.cbi-select select option:checked { background: rgba(var(--color-primary-rgb, 10,132,255), 0.2) !important; color: var(--color-primary, #0A84FF) !important; }
 
 /* ---- Page Actions — dark glass ---- */
 .actions, .cbi-page-actions {
@@ -259,7 +259,7 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 
 /* ---- Dropdown open — dark glass ---- */
 .cbi-dropdown[open] > ul.dropdown {
-  background: rgba(38,38,42,0.85) !important;
+  background: var(--glass-bg-strong, rgba(38,38,42,0.85)) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2) !important;
 }
@@ -270,13 +270,13 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
   color: #f5f5f7 !important;
 }
 .cbi-dropdown[open] > ul.dropdown > li[selected] {
-  background: rgba(10,132,255,0.15) !important;
-  color: #0A84FF !important;
+  background: rgba(var(--color-primary-rgb, 10,132,255), 0.15) !important;
+  color: var(--color-primary, #0A84FF) !important;
 }
 
 /* ---- Modal — dark glass ---- */
 .modal {
-  background: rgba(38,38,42,0.85) !important;
+  background: var(--glass-bg-strong, rgba(38,38,42,0.85)) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 8px 40px rgba(0,0,0,0.3) !important;
 }
@@ -284,7 +284,7 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 
 /* ---- Tooltip — dark glass ---- */
 .cbi-tooltip {
-  background: rgba(38,38,42,0.85) !important;
+  background: var(--glass-bg-strong, rgba(38,38,42,0.85)) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.3) !important;
   color: #f5f5f7 !important;
@@ -292,13 +292,13 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 
 /* ---- Interface & Zone badges — dark ---- */
 .ifacebox {
-  background: rgba(38,38,42,0.55) !important;
+  background: var(--glass-bg, rgba(38,38,42,0.55)) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.2) !important;
 }
 .ifacebox .ifacebox-head { border-bottom-color: rgba(84,84,88,0.36) !important; }
 .ifacebox .ifacebox-head.active {
-  background: linear-gradient(135deg, rgba(10,132,255,0.65) 0%, rgba(10,132,255,0.5) 100%) !important;
+  background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 10,132,255), 0.65) 0%, rgba(var(--color-primary-rgb, 10,132,255), 0.5) 100%) !important;
 }
 .ifacebadge {
   background: rgba(255,255,255,0.08) !important;
@@ -330,7 +330,7 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
   border-color: rgba(255,255,255,0.06) !important;
 }
 .cbi-progressbar > div {
-  background: linear-gradient(135deg, rgba(10,132,255,0.65) 0%, rgba(10,132,255,0.5) 50%, rgba(10,132,255,0.6) 100%) !important;
+  background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 10,132,255), 0.65) 0%, rgba(var(--color-primary-rgb, 10,132,255), 0.5) 50%, rgba(var(--color-primary-rgb, 10,132,255), 0.6) 100%) !important;
 }
 .cbi-progressbar::after { color: #f5f5f7 !important; text-shadow: 0 0 4px rgba(0,0,0,0.4) !important; }
 
@@ -345,14 +345,14 @@ code { background: rgba(255,255,255,0.08) !important; color: #f5f5f7 !important;
 pre, #syslog { background: rgba(255,255,255,0.04) !important; border-color: rgba(255,255,255,0.08) !important; color: #f5f5f7 !important; }
 
 /* ---- Dynlist items — dark ---- */
-.cbi-dynlist > .item { background: rgba(44,44,46,0.55) !important; border-color: rgba(255,255,255,0.12) !important; color: #f5f5f7 !important; }
+.cbi-dynlist > .item { background: var(--glass-bg, rgba(44,44,46,0.55)) !important; border-color: rgba(255,255,255,0.12) !important; color: #f5f5f7 !important; }
 .cbi-dynlist > .item::after { border-color: rgba(255,69,58,0.25) !important; background: rgba(255,69,58,0.12) !important; color: #FF453A !important; }
 .cbi-dynlist > .item > span { background: #2c2c2e !important; border-color: rgba(255,255,255,0.08) !important; color: #f5f5f7 !important; }
 .cbi-dynlist > .add-item input { background: #2c2c2e !important; border-color: rgba(255,255,255,0.08) !important; color: #f5f5f7 !important; }
 
 /* ---- File browser — dark ---- */
 .cbi-filebrowser {
-  background: rgba(38,38,42,0.55) !important;
+  background: var(--glass-bg, rgba(38,38,42,0.55)) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
 }
@@ -367,7 +367,7 @@ pre, #syslog { background: rgba(255,255,255,0.04) !important; border-color: rgba
 
 /* ---- Spinning — dark glass ---- */
 #view > .spinning {
-  background: rgba(38,38,42,0.72) !important;
+  background: var(--glass-bg-strong, rgba(38,38,42,0.72)) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.3) !important;
   color: #f5f5f7 !important;
@@ -380,7 +380,7 @@ pre, #syslog { background: rgba(255,255,255,0.04) !important; border-color: rgba
 /* ---- Login card — dark ---- */
 .login-card {
   background-image: linear-gradient(160deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.07) 25%, rgba(240,248,255,0.08) 50%, rgba(255,255,255,0.06) 75%, rgba(230,240,255,0.07) 100%) !important;
-  background-color: rgba(38,38,42,0.55) !important;
+  background-color: var(--glass-bg, rgba(38,38,42,0.55)) !important;
   border-color: rgba(255,255,255,0.14) !important;
   box-shadow: 0 8px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.1) !important;
 }
@@ -394,7 +394,7 @@ pre, #syslog { background: rgba(255,255,255,0.04) !important; border-color: rgba
   color: #f5f5f7 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08) !important;
 }
-.login-form .login-field input:focus { border-color: #0A84FF !important; box-shadow: 0 0 0 3px rgba(10,132,255,0.2) !important; }
+.login-form .login-field input:focus { border-color: var(--color-primary, #0A84FF) !important; box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 10,132,255), 0.2) !important; }
 .login-form .login-field input::placeholder { color: #636366 !important; }
 .login-btn {
   background-image: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.06) 25%, rgba(240,248,255,0.07) 50%, rgba(255,255,255,0.05) 75%, rgba(230,240,255,0.06) 100%) !important;
@@ -410,7 +410,7 @@ pre, #syslog { background: rgba(255,255,255,0.04) !important; border-color: rgba
 .glass-footer a:hover { color: #98989d !important; }
 
 /* ---- Checkbox/radio accent — dark ---- */
-input[type="checkbox"], input[type="radio"] { accent-color: #0A84FF; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-primary, #0A84FF); }
 
 /* ---- Port grid boxes — dark ---- */
 div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {

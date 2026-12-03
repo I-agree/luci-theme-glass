@@ -19,11 +19,22 @@ return view.extend({
 	},
 
 	render: function (data) {
-		var bgFiles = (data[1] || []).filter(function(f) {
-			return f.name && !f.name.startsWith('.') && /\.(jpe?g|png|gif|webp|mp4|webm)$/i.test(f.name);
+		/* header.ut only ever picks a file literally named bg.<ext>, so the
+		   status shown here must describe that exact file, not any image. */
+		var bgCandidates = ['bg.jpg', 'bg.jpeg', 'bg.png', 'bg.gif', 'bg.webp', 'bg.mp4', 'bg.webm'];
+		var fileMap = {};
+		(data[1] || []).forEach(function(f) {
+			if (f && typeof f.name === 'string')
+				fileMap[f.name.toLowerCase()] = f.name;
 		});
-		var hasBg = bgFiles.length > 0;
-		var bgName = hasBg ? bgFiles[0].name : null;
+		var bgName = null;
+		for (var i = 0; i < bgCandidates.length; i++) {
+			if (fileMap[bgCandidates[i]]) {
+				bgName = fileMap[bgCandidates[i]];
+				break;
+			}
+		}
+		var hasBg = bgName !== null;
 
 		var m, s, o;
 
@@ -136,8 +147,8 @@ return view.extend({
 
 		o = s.option(form.Value, 'transparency_dark', _('Panel transparency'),
 			_('Background opacity of glass panels in dark mode (0 = fully transparent, 1 = fully opaque).'));
-		o.default = '0.30';
-		o.placeholder = '0.30';
+		o.default = '0.55';
+		o.placeholder = '0.55';
 		o.datatype = 'string';
 		o.validate = function(section_id, value) {
 			var v = parseFloat(value);
@@ -153,11 +164,11 @@ return view.extend({
 		o.rawhtml = true;
 		o.cfgvalue = function () {
 			if (hasBg) {
-				return '<span style="color:var(--color-success)">' +
+				return '<span style="color:var(--success-color-high)">' +
 					_('Active') + ': ' + htmlEscape(bgName) + '</span>';
 			}
-			return '<span style="color:var(--color-text-secondary)">' +
-				_('No background set. Upload an image or video named "bg" (e.g. bg.jpg, bg.png, bg.mp4) to /www/luci-static/glass/background/ via SCP.') +
+			return '<span style="color:var(--text-color-medium)">' +
+				_('No background set. Upload a file named "bg.jpg", "bg.png", "bg.webp", "bg.mp4" or "bg.webm" to /www/luci-static/glass/background/ via SCP. Other file names are ignored by the theme.') +
 				'</span>';
 		};
 

@@ -187,8 +187,8 @@ header h3 a,header .brand{display:none!important}@media screen and (max-device-w
   transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   background-image: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.12) 25%, rgba(240,248,255,0.13) 50%, rgba(255,255,255,0.11) 75%, rgba(230,240,255,0.12) 100%);
   background-color: transparent;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.35);
   box-shadow: 0 2px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,0.4);
 }
@@ -244,7 +244,7 @@ header h3 a,header .brand{display:none!important}@media screen and (max-device-w
 #status-indicators [data-indicator] .indicator-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.6; }
 #status-indicators [data-indicator][data-level="warn"] { color: #FF9500; }
 #status-indicators [data-indicator][data-level="crit"] { color: #FF3B30; }
-#status-indicators [data-indicator][data-level="active"] { color: #007AFF; }
+#status-indicators [data-indicator][data-level="active"] { color: var(--color-primary, #007AFF); }
 #status-indicators [data-indicator][data-level="busy"] { color: #AF52DE; }
 #status-indicators [data-indicator] + [data-indicator] { border-left: 0.5px solid rgba(128,128,128,0.25); padding-left: 8px; }
 .header-title {
@@ -274,7 +274,7 @@ header h3 a,header .brand{display:none!important}@media screen and (max-device-w
 }
 .header-actions:empty { display: none; }
 .header-actions [data-indicator] { display: flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 500; color: #6e6e73; white-space: nowrap; background-color: rgba(120,120,128,0.16); border-radius: 9999px; padding: 3px 10px; }
-.header-actions [data-indicator][data-style="active"] { color: #fff; background-color: var(--primary-color-high, #007AFF); border-radius: 9999px; padding: 3px 10px; }
+.header-actions [data-indicator][data-style="active"] { color: #fff; background-color: var(--primary-color-high, var(--color-primary, #007AFF)); border-radius: 9999px; padding: 3px 10px; }
 
 /* ---- Theme toggle ---- */
 .theme-toggle {
@@ -332,8 +332,8 @@ html[data-theme="dark"] .theme-icon-dark { display: block; }
   transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   background-image: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.12) 25%, rgba(240,248,255,0.13) 50%, rgba(255,255,255,0.11) 75%, rgba(230,240,255,0.12) 100%);
   background-color: transparent;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.12);
   box-shadow: 0 4px 16px rgba(0,0,0,0.08), inset 0 0 12px rgba(255,255,255,0.1);
   scrollbar-width: none;
@@ -454,14 +454,14 @@ body.page-leaving #content-wrap { opacity: 0; transform: translateY(-8px); trans
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.login-form .login-field input:focus { outline: none; border-color: #007AFF; box-shadow: 0 0 0 3px rgba(0,122,255,0.15); }
+.login-form .login-field input:focus { outline: none; border-color: var(--color-primary, #007AFF); box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 0,122,255), 0.15); }
 .login-form .login-field input::placeholder { color: #aeaeb2; }
 .login-btn {
   width: 100%; padding: 12px 16px;
   background-image: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.12) 25%, rgba(240,248,255,0.13) 50%, rgba(255,255,255,0.11) 75%, rgba(230,240,255,0.12) 100%);
   background-color: transparent;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.12);
   box-shadow: 0 4px 16px rgba(0,0,0,0.08);
   color: #1d1d1f;
@@ -494,9 +494,9 @@ body.page-leaving #content-wrap { opacity: 0; transform: translateY(-8px); trans
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
-  --primary-color-high: #007AFF;
-  --primary-color-medium: #0066d6;
-  --primary-color-low: #004fad;
+  --primary-color-high: var(--color-primary, #007AFF);
+  --primary-color-medium: var(--color-primary-medium, #0066d6);
+  --primary-color-low: var(--color-primary-low, #004fad);
   --success-color-high-rgb: 52, 199, 89;
   --success-color-high: rgb(52, 199, 89);
   --success-color-medium: #2db84e;
@@ -522,7 +522,7 @@ html {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.35); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.55); }
-::selection { background: rgba(0,122,255,0.25); }
+::selection { background: rgba(var(--color-primary-rgb, 0,122,255), 0.25); }
 
 /* ---- Body background (glass gradient) ---- */
 body {
@@ -536,9 +536,9 @@ body > footer { display: none !important; }
 
 /* ---- CBI Sections — Glass cards ---- */
 .cbi-section {
-  background: rgba(255,255,255,0.72) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--glass-bg, rgba(255,255,255,0.72)) !important;
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.45) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.06), 0 0 1px rgba(0,0,0,0.08) !important;
   border-radius: 14px !important;
@@ -571,8 +571,8 @@ body > footer { display: none !important; }
   background-image: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.12) 25%, rgba(240,248,255,0.13) 50%, rgba(255,255,255,0.11) 75%, rgba(230,240,255,0.12) 100%) !important;
   background-color: transparent !important;
   background-size: auto !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.12) !important;
   box-shadow: 0 4px 16px rgba(0,0,0,0.08), inset 0 0 12px rgba(255,255,255,0.1) !important;
   border-radius: 10px !important;
@@ -607,7 +607,7 @@ body > footer { display: none !important; }
 .btn, .cbi-button {
   border-radius: 10px !important;
   background-image: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.12) 25%, rgba(240,248,255,0.13) 50%, rgba(255,255,255,0.11) 75%, rgba(230,240,255,0.12) 100%) !important;
-  background-color: rgba(255,255,255,0.55) !important;
+  background-color: var(--glass-bg-weak, rgba(255,255,255,0.55)) !important;
   border: 0.5px solid rgba(255,255,255,0.3) !important;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.4) !important;
   backdrop-filter: blur(10px) saturate(180%);
@@ -621,10 +621,10 @@ body > footer { display: none !important; }
 
 /* Primary buttons */
 .btn.primary, .cbi-button-action, .cbi-button-apply, .cbi-button-reload, .cbi-button-edit {
-  background-image: linear-gradient(135deg, rgba(0,122,255,0.1) 0%, rgba(0,122,255,0.07) 50%, rgba(0,100,220,0.08) 100%) !important;
+  background-image: linear-gradient(135deg, rgba(var(--color-primary-rgb, 0,122,255), 0.1) 0%, rgba(var(--color-primary-rgb, 0,122,255), 0.07) 50%, rgba(var(--color-primary-low-rgb, 0,100,220), 0.08) 100%) !important;
   background-color: rgba(255,255,255,0.45) !important;
-  color: #007AFF !important;
-  border: 0.5px solid rgba(0,122,255,0.18) !important;
+  color: var(--color-primary, #007AFF) !important;
+  border: 0.5px solid rgba(var(--color-primary-rgb, 0,122,255), 0.18) !important;
 }
 /* Save buttons */
 .cbi-button-positive, .cbi-button-save, .cbi-button-fieldadd, .cbi-button-add {
@@ -643,9 +643,9 @@ body > footer { display: none !important; }
 /* Important variants — filled */
 .btn.primary, .cbi-button-action.important, .cbi-page-actions .cbi-button-apply {
   background-image: none !important;
-  background-color: #007AFF !important;
+  background-color: var(--color-primary, #007AFF) !important;
   color: #fff !important;
-  border-color: #007AFF !important;
+  border-color: var(--color-primary, #007AFF) !important;
 }
 .cbi-button-positive.important, .cbi-page-actions .cbi-button-save {
   background-image: none !important;
@@ -663,23 +663,23 @@ body > footer { display: none !important; }
 /* ---- Inputs & Selects — Glass style ---- */
 input, textarea, select, .cbi-select, .cbi-dropdown:not(.btn):not(.cbi-button) {
   border-radius: 10px !important;
-  background: rgba(255,255,255,0.55) !important;
+  background: var(--glass-bg-weak, rgba(255,255,255,0.55)) !important;
   border: 1px solid rgba(0,0,0,0.16) !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
 }
 input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focus {
-  border-color: #007AFF !important;
-  box-shadow: 0 0 0 3px rgba(0,122,255,0.15) !important;
+  border-color: var(--color-primary, #007AFF) !important;
+  box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb, 0,122,255), 0.15) !important;
 }
-.cbi-select { background: rgba(255,255,255,0.55) !important; }
-.cbi-select::before { background: rgba(255,255,255,0.55) !important; }
+.cbi-select { background: var(--glass-bg-weak, rgba(255,255,255,0.55)) !important; }
+.cbi-select::before { background: var(--glass-bg-weak, rgba(255,255,255,0.55)) !important; }
 
 /* ---- Page Actions — Glass bar ---- */
 .actions, .cbi-page-actions {
   background-image: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.12) 25%, rgba(240,248,255,0.13) 50%, rgba(255,255,255,0.11) 75%, rgba(230,240,255,0.12) 100%) !important;
   background-color: transparent !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.35) !important;
   border-radius: 14px !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.4) !important;
@@ -726,12 +726,12 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 }
 .cbi-progressbar > div {
   border-radius: 9999px !important;
-  background: linear-gradient(135deg, rgba(0,122,255,0.75) 0%, rgba(0,122,255,0.6) 50%, rgba(0,122,255,0.7) 100%) !important;
+  background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 0,122,255), 0.75) 0%, rgba(var(--color-primary-rgb, 0,122,255), 0.6) 50%, rgba(var(--color-primary-rgb, 0,122,255), 0.7) 100%) !important;
 }
 
 /* ---- Dropdown open state — Glass ---- */
 .cbi-dropdown[open] > ul.dropdown {
-  background: rgba(255,255,255,0.85) !important;
+  background: var(--glass-bg-strong, rgba(255,255,255,0.85)) !important;
   backdrop-filter: blur(30px) saturate(180%);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.45) !important;
@@ -745,15 +745,15 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
   color: #1d1d1f !important;
 }
 .cbi-dropdown[open] > ul.dropdown > li[selected] {
-  background: rgba(0,122,255,0.1) !important;
-  color: #007AFF !important;
+  background: rgba(var(--color-primary-rgb, 0,122,255), 0.1) !important;
+  color: var(--color-primary, #007AFF) !important;
 }
 .cbi-select select option:hover { background: rgba(0,0,0,0.04) !important; color: #1d1d1f !important; }
-.cbi-select select option:checked { background: rgba(0,122,255,0.1) !important; color: #007AFF !important; }
+.cbi-select select option:checked { background: rgba(var(--color-primary-rgb, 0,122,255), 0.1) !important; color: var(--color-primary, #007AFF) !important; }
 
 /* ---- Modal — Glass dialog ---- */
 .modal {
-  background: rgba(255,255,255,0.85) !important;
+  background: var(--glass-bg-strong, rgba(255,255,255,0.85)) !important;
   backdrop-filter: blur(30px) saturate(180%);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.45) !important;
@@ -764,9 +764,9 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 
 /* ---- Tooltip — Glass ---- */
 .cbi-tooltip {
-  background: rgba(255,255,255,0.72) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--glass-bg, rgba(255,255,255,0.72)) !important;
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.45) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.06) !important;
   border-radius: 6px !important;
@@ -774,16 +774,16 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 
 /* ---- Interface & Zone badges — Glass ---- */
 .ifacebox {
-  background: rgba(255,255,255,0.72) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--glass-bg, rgba(255,255,255,0.72)) !important;
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.45) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.06) !important;
   border-radius: 10px !important;
 }
 .ifacebox .ifacebox-head { border-radius: 10px 10px 0 0 !important; }
 .ifacebox .ifacebox-head.active {
-  background: linear-gradient(135deg, rgba(0,122,255,0.75) 0%, rgba(0,122,255,0.6) 100%) !important;
+  background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 0,122,255), 0.75) 0%, rgba(var(--color-primary-rgb, 0,122,255), 0.6) 100%) !important;
   color: #fff !important;
 }
 .ifacebadge {
@@ -839,8 +839,8 @@ pre { border-radius: 10px !important; background: rgba(0,0,0,0.04) !important; b
 .cbi-filebrowser {
   border-radius: 10px !important;
   background: rgba(255,255,255,0.4) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.12) !important;
 }
 
@@ -852,9 +852,9 @@ pre { border-radius: 10px !important; background: rgba(0,0,0,0.04) !important; b
 #view > .spinning {
   padding: 16px 24px !important;
   border-radius: 14px !important;
-  background: rgba(255,255,255,0.72) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--glass-bg, rgba(255,255,255,0.72)) !important;
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.45) !important;
   box-shadow: 0 2px 16px rgba(0,0,0,0.06) !important;
 }
@@ -962,8 +962,8 @@ pre { border-radius: 10px !important; background: rgba(0,0,0,0.04) !important; b
   z-index: 1000 !important;
   white-space: pre !important;
   background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
   border: 0.5px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 8px 32px rgba(0, 0, 0, .2), 0 2px 8px rgba(0, 0, 0, .1);
   color: #1d1d1f;

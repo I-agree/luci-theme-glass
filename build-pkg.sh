@@ -133,20 +133,37 @@ SCRIPT
   chmod 755 "$APK_SCRIPT"
 
   # Build using Alpine container with apk mkpkg (apk-tools v3).
-  # Alpine stable images may still ship apk-tools 2.x which lacks mkpkg;
-  # detect and install apk-tools3 (provides the apk3 binary) when needed.
+  # Alpine images before 3.23 still ship apk-tools 2.x, which has no mkpkg
+  # subcommand. Detect a v3 binary by its version banner (and by probing the
+  # subcommand), install a v3 toolset if needed, then probe again -- the
+  # package does not necessarily expose a binary called `apk3`.
   docker run --rm \
     -v "$DATA_DIR:/pkg/files:ro" \
     -v "$APK_SCRIPT:/pkg/post-install.sh:ro" \
     -v "$SCRIPT_DIR/$DIST_DIR:/pkg/out" \
     alpine:latest sh -c "
       set -e
-      if apk mkpkg --help >/dev/null 2>&1; then
-        APK=apk
-      else
-        apk add --no-cache apk-tools3 >/dev/null
-        APK=apk3
+      APK=
+      if apk --version 2>/dev/null | grep -q 'apk-tools 3'; then APK=apk; fi
+      if [ -z \$APK ] && apk help 2>/dev/null | grep -qi 'mkpkg'; then APK=apk; fi
+      if [ -z \$APK ] && apk mkpkg --help >/dev/null 2>&1; then APK=apk; fi
+      if [ -z \$APK ] && command -v apk3 >/dev/null 2>&1 && apk3 mkpkg --help >/dev/null 2>&1; then APK=apk3; fi
+      if [ -z \$APK ]; then
+        echo '    apk-tools 3 not detected, attempting to install it' >&2
+        apk add --no-cache apk-tools3 >/dev/null 2>&1 || apk add --no-cache apk-tools >/dev/null 2>&1 || true
       fi
+      if [ -z \$APK ] && apk --version 2>/dev/null | grep -q 'apk-tools 3'; then APK=apk; fi
+      if [ -z \$APK ] && apk help 2>/dev/null | grep -qi 'mkpkg'; then APK=apk; fi
+      if [ -z \$APK ] && apk mkpkg --help >/dev/null 2>&1; then APK=apk; fi
+      if [ -z \$APK ] && command -v apk3 >/dev/null 2>&1 && apk3 mkpkg --help >/dev/null 2>&1; then APK=apk3; fi
+      if [ -z \$APK ]; then
+        echo 'ERROR: this image only ships apk-tools 2.x, which has no mkpkg.' >&2
+        echo '       Use alpine:3.23 or newer (apk-tools 3.x) for the APK build.' >&2
+        apk --version >&2 || true
+        exit 1
+      fi
+      echo '    using apk-tools binary: '\$APK >&2
+      \$APK --version >&2 || true
       \$APK mkpkg \
         --info 'name:$PKG_NAME' \
         --info 'version:${PKG_VERSION}-r${PKG_RELEASE}' \

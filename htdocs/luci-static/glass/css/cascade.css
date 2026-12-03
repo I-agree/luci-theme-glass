@@ -723,13 +723,16 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
   border-radius: 9999px !important;
   height: 22px !important;
   border: 0.5px solid rgba(0,0,0,0.04) !important;
-  /* 进度值可能 >100%（例如 qmodem 的 111% 信号强度），内层 div 的
-     style="width:111%" 会直接冲出圆角胶囊。裁掉溢出部分即可，
-     不改数值本身，管理页仍显示真实百分比。 */
-  overflow: hidden !important;
+  /* 注意：这里不能加 overflow:hidden。
+     LuCI 的百分比文字是 .cbi-progressbar::before{content:attr(title);
+     top:-1.4em} 画在胶囊外面的，一旦 overflow 裁切，-99 / -44dBm (42%)
+     这类标签会全部消失。改成夹内层 div 的宽度上限，效果相同又不动标签。 */
 }
 .cbi-progressbar > div {
   border-radius: 9999px !important;
+  /* 进度值可能 >100%（例如 qmodem 的 111% 信号强度），内层 div 是
+     style="width:111%"；max-width 把可见长度夹到 100%，数值本身不改。 */
+  max-width: 100% !important;
   background: linear-gradient(135deg, rgba(var(--color-primary-rgb, 0,122,255), 0.75) 0%, rgba(var(--color-primary-rgb, 0,122,255), 0.6) 50%, rgba(var(--color-primary-rgb, 0,122,255), 0.7) 100%) !important;
 }
 

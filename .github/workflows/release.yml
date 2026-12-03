@@ -185,6 +185,11 @@ jobs:
 
           **opkg (OpenWrt 24.10 and earlier):**
           \`\`\`sh
+          # First install: fetch signing public key (one-time)
+          wget -O /etc/opkg/keys/bf70cae0fe50d21c \
+            https://raw.githubusercontent.com/I-agree/luci-theme-glass/main/root/etc/opkg/keys/bf70cae0fe50d21c
+
+          # Add feed and install
           echo "src/gz glass https://I-agree.github.io/luci-theme-glass/packages" >> /etc/opkg/customfeeds.conf
           opkg update
           opkg install luci-theme-glass

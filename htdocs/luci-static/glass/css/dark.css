@@ -259,7 +259,7 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 
 /* ---- Dropdown open — dark glass ---- */
 .cbi-dropdown[open] > ul.dropdown {
-  background: var(--glass-bg-strong, rgba(38,38,42,0.85)) !important;
+  background: rgba(38,38,42,0.94) !important;
   border-color: rgba(255,255,255,0.12) !important;
   box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2) !important;
 }

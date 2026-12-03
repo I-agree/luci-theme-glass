@@ -738,7 +738,10 @@ input:focus, textarea:focus, select:focus, .cbi-select.focus, .cbi-dropdown:focu
 
 /* ---- Dropdown open state — Glass ---- */
 .cbi-dropdown[open] > ul.dropdown {
-  background: var(--glass-bg-strong, rgba(255,255,255,0.85)) !important;
+  /* 原来的 --glass-bg-strong 只有 0.85 白，底下的表单说明文字会透出来
+     （多选列表里那些灰字、甚至行间的帮助文本都能看见）。弹层要读得清，
+     这里固定到 0.94，同时保留模糊的玻璃质感。 */
+  background: rgba(255,255,255,0.94) !important;
   backdrop-filter: blur(30px) saturate(180%);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.45) !important;
@@ -959,7 +962,9 @@ pre { border-radius: 10px !important; background: rgba(0,0,0,0.04) !important; b
    #header-sub 的标签条（就是「防火墙」只剩一个「防」字的那个现象）。 --- */
 :root {
   --z-host-tooltip: 250;
-  --z-host-dropdown: 250;
+  /* 下拉弹层必须高于固定外壳（顶栏/子导航 400），否则列表向上展开时会被
+     状态条裁掉一半（ksmbd 接口多选那个现象）；但不能高过模态遮罩 900。 */
+  --z-host-dropdown: 800;
 }
 
 /* --- 6.1 kill retained animation transform ----------------------------- */

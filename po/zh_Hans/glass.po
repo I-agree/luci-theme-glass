@@ -293,3 +293,11 @@ msgstr "主题"
 #: ucode/template/themes/glass/footer.ut
 msgid "Auto"
 msgstr "自动"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Expecting a hex color value like #007AFF."
+msgstr "请输入十六进制颜色值，例如 #007AFF。"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Expecting a number between 0 and 1."
+msgstr "请输入 0 到 1 之间的数值。"

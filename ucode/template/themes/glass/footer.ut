@@ -1,8 +1,7 @@
 {# luci-theme-glass — Main page footer template #}
 {%
-  import { readfile, access } from 'fs';
+  import { access } from 'fs';
   import { cursor } from 'uci';
-  const glass_version = trim(readfile('/usr/share/ucode/luci/template/themes/glass/version')) ?? '?';
   let glass_status_bar = '1';
   let glass_mascot = '1';
   let _cfg = cursor();
@@ -21,10 +20,9 @@
   <span class="footer-sep">|</span>
   <a href="https://github.com/openwrt/luci" target="_blank">{{ version.luciname }} ({{ version.luciversion }})</a>
   <span class="footer-sep">|</span>
-  <a href="{{ version.disturl }}" target="_blank">{{ version.distname }} {{ version.distversion }}</a>
+  <a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">{{ version.distname }} {{ version.distversion }}</a>
 </footer>
 
-<script src="{{ resource }}/luci.js"></script>
 <script>
   L.require('menu-glass');
 {% if (glass_status_bar == '1'): %}

@@ -25,7 +25,7 @@ return baseclass.extend({
 	prevTime: null,
 	netDevice: null,
 	netLabel: null,
-	netChecked: false,
+	netPending: false,
 	linkSpeed: null,
 	numCores: 1,
 
@@ -95,8 +95,10 @@ return baseclass.extend({
 			self.updateSystem(info);
 		});
 
-		if (!this.netChecked) {
-			this.netChecked = true;
+		/* Retry detection until a usable device is found (netPending guards
+		   against overlapping lookups); poll once it is resolved. */
+		if (!this.netDevice && !this.netPending) {
+			this.netPending = true;
 			L.resolveDefault(callInterfaceDump(), []).then(function(ifaces) {
 				var wanDev = null;
 
@@ -156,7 +158,10 @@ return baseclass.extend({
 	resolvePhysicalDevice: function(devName) {
 		var self = this;
 		L.resolveDefault(callDeviceStatus(devName), {}).then(function(dev) {
-			if (!dev) return;
+			if (!dev) {
+				self.netPending = false;
+				return;
+			}
 			var members = dev['bridge-members'];
 			if (dev.type === 'bridge' && members && members.length > 0) {
 				/* Bridge stats only count management traffic;
@@ -165,7 +170,10 @@ return baseclass.extend({
 			} else if (dev.statistics) {
 				self.netDevice = devName;
 			}
-			if (!self.netDevice) return;
+			if (!self.netDevice) {
+				self.netPending = false;
+				return;
+			}
 
 			/* Query physical port for link speed and DSA info */
 			L.resolveDefault(callDeviceStatus(self.netDevice), {}).then(function(phys) {
@@ -179,8 +187,11 @@ return baseclass.extend({
 					self.netLabel = self.netDevice;
 					self.netDevice = phys.conduit;
 				}
-				self.netEl = self.createIndicator('net', _('Throughput'));
-				self.container.insertBefore(self.netEl, self.uptimeEl);
+				if (!self.netEl) {
+					self.netEl = self.createIndicator('net', _('Throughput'));
+					self.container.insertBefore(self.netEl, self.uptimeEl);
+				}
+				self.netPending = false;
 				self.pollNetwork();
 			});
 		});

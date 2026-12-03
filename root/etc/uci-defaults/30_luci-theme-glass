@@ -7,6 +7,12 @@ uci -q set luci.themes.Glass=/luci-static/glass
 [ "$PKG_UPGRADE" = 1 ] || uci -q set luci.main.mediaurlbase=/luci-static/glass
 
 uci -q commit luci
-rm -f /tmp/luci-indexcache /tmp/luci-modulecache
+
+# Clear LuCI caches (modulecache is a directory; indexcache files carry a suffix)
+rm -f /tmp/luci-indexcache.*
+rm -rf /tmp/luci-modulecache
+
+# Reload rpcd so the newly installed ACL group takes effect immediately
+/etc/init.d/rpcd reload 2>/dev/null
 
 exit 0

@@ -33,7 +33,9 @@ mkdir -p "$DATA_DIR/etc/apk/keys"
 
 cp -r htdocs/luci-static/glass/css "$DATA_DIR/www/luci-static/glass/"
 cp -r htdocs/luci-static/glass/img "$DATA_DIR/www/luci-static/glass/"
+cp -r htdocs/luci-static/glass/js "$DATA_DIR/www/luci-static/glass/"
 mkdir -p "$DATA_DIR/www/luci-static/glass/background"
+cp htdocs/luci-static/glass/background/* "$DATA_DIR/www/luci-static/glass/background/" 2>/dev/null || true
 cp htdocs/luci-static/resources/menu-glass.js "$DATA_DIR/www/luci-static/resources/"
 cp htdocs/luci-static/resources/status-glass.js "$DATA_DIR/www/luci-static/resources/"
 cp htdocs/luci-static/resources/view/system/glass.js "$DATA_DIR/www/luci-static/resources/view/system/"
@@ -64,6 +66,7 @@ cat > "$IPK_DIR/control/control" <<EOF
 Package: $PKG_NAME
 Version: ${PKG_VERSION}-${PKG_RELEASE}
 Architecture: all
+Depends: luci-base
 Maintainer: $MAINTAINER
 Section: luci
 Priority: optional
@@ -71,18 +74,22 @@ Installed-Size: $INSTALLED_SIZE
 Description: $DESCRIPTION
 Homepage: $HOMEPAGE
 License: $LICENSE
+Conffiles:
+ /etc/config/glass
 EOF
 
 cat > "$IPK_DIR/control/postinst" <<'SCRIPT'
 #!/bin/sh
-if [ "$PKG_UPGRADE" != 1 ]; then
-	uci get luci.themes.Glass >/dev/null 2>&1 || \
-	uci batch <<-EOF
-		set luci.themes.Glass=/luci-static/glass
-		set luci.main.mediaurlbase=/luci-static/glass
-		commit luci
-	EOF
-fi
+[ -n "$IPKG_INSTROOT" ] && exit 0
+uci get luci.themes.Glass >/dev/null 2>&1 || \
+uci batch <<-EOF
+	set luci.themes.Glass=/luci-static/glass
+	set luci.main.mediaurlbase=/luci-static/glass
+	commit luci
+EOF
+rm -f /tmp/luci-indexcache.*
+rm -rf /tmp/luci-modulecache
+/etc/init.d/rpcd reload 2>/dev/null
 exit 0
 SCRIPT
 chmod 755 "$IPK_DIR/control/postinst"
@@ -118,18 +125,29 @@ uci batch <<-EOF
 	set luci.main.mediaurlbase=/luci-static/glass
 	commit luci
 EOF
+rm -f /tmp/luci-indexcache.*
+rm -rf /tmp/luci-modulecache
+/etc/init.d/rpcd reload 2>/dev/null
 exit 0
 SCRIPT
   chmod 755 "$APK_SCRIPT"
 
-  # Build using Alpine container with apk mkpkg
+  # Build using Alpine container with apk mkpkg (apk-tools v3).
+  # Alpine stable images may still ship apk-tools 2.x which lacks mkpkg;
+  # detect and install apk-tools3 (provides the apk3 binary) when needed.
   docker run --rm \
     -v "$DATA_DIR:/pkg/files:ro" \
     -v "$APK_SCRIPT:/pkg/post-install.sh:ro" \
     -v "$SCRIPT_DIR/$DIST_DIR:/pkg/out" \
     alpine:latest sh -c "
-      apk add --no-cache apk-tools-mkpkg >/dev/null 2>&1 || true
-      apk mkpkg \
+      set -e
+      if apk mkpkg --help >/dev/null 2>&1; then
+        APK=apk
+      else
+        apk add --no-cache apk-tools3 >/dev/null
+        APK=apk3
+      fi
+      \$APK mkpkg \
         --info 'name:$PKG_NAME' \
         --info 'version:${PKG_VERSION}-r${PKG_RELEASE}' \
         --info 'description:$DESCRIPTION' \

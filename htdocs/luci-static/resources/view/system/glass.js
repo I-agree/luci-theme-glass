@@ -4,6 +4,12 @@
 'require uci';
 'require fs';
 
+function htmlEscape(s) {
+	return String(s).replace(/[&<>"']/g, function(c) {
+		return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+	});
+}
+
 return view.extend({
 	load: function () {
 		return Promise.all([
@@ -62,6 +68,10 @@ return view.extend({
 		o.default = '#007AFF';
 		o.placeholder = '#007AFF';
 		o.datatype = 'string';
+		o.validate = function(section_id, value) {
+			return /^#[0-9A-Fa-f]{6}$/.test(value) ||
+				_('Expecting a hex color value like #007AFF.');
+		};
 		o.renderWidget = function(section_id, option_index, cfgvalue) {
 			var el = form.Value.prototype.renderWidget.apply(this, arguments);
 			var input = el.querySelector('input');
@@ -78,6 +88,10 @@ return view.extend({
 		o.default = '#0A84FF';
 		o.placeholder = '#0A84FF';
 		o.datatype = 'string';
+		o.validate = function(section_id, value) {
+			return /^#[0-9A-Fa-f]{6}$/.test(value) ||
+				_('Expecting a hex color value like #007AFF.');
+		};
 		o.renderWidget = function(section_id, option_index, cfgvalue) {
 			var el = form.Value.prototype.renderWidget.apply(this, arguments);
 			var input = el.querySelector('input');
@@ -104,6 +118,11 @@ return view.extend({
 		o.default = '0.72';
 		o.placeholder = '0.72';
 		o.datatype = 'string';
+		o.validate = function(section_id, value) {
+			var v = parseFloat(value);
+			return (!isNaN(v) && v >= 0 && v <= 1) ||
+				_('Expecting a number between 0 and 1.');
+		};
 
 		/* ── Glass Effects (Dark Mode) ── */
 		s = m.section(form.NamedSection, 'global', 'global', _('Glass Effects — Dark Mode'));
@@ -120,6 +139,11 @@ return view.extend({
 		o.default = '0.30';
 		o.placeholder = '0.30';
 		o.datatype = 'string';
+		o.validate = function(section_id, value) {
+			var v = parseFloat(value);
+			return (!isNaN(v) && v >= 0 && v <= 1) ||
+				_('Expecting a number between 0 and 1.');
+		};
 
 		/* ── Background ── */
 		s = m.section(form.NamedSection, 'global', 'global', _('Background'));
@@ -130,7 +154,7 @@ return view.extend({
 		o.cfgvalue = function () {
 			if (hasBg) {
 				return '<span style="color:var(--color-success)">' +
-					_('Active') + ': ' + bgName + '</span>';
+					_('Active') + ': ' + htmlEscape(bgName) + '</span>';
 			}
 			return '<span style="color:var(--color-text-secondary)">' +
 				_('No background set. Upload an image or video named "bg" (e.g. bg.jpg, bg.png, bg.mp4) to /www/luci-static/glass/background/ via SCP.') +

@@ -8,7 +8,6 @@
   import { cursor } from 'uci';
   import { getuid, getspnam } from 'luci.core';
 
-  const glass_version = trim(readfile('/usr/share/ucode/luci/template/themes/glass/version')) ?? '?';
   const boardinfo = ubus.call('system', 'board');
   const hostname = striptags(boardinfo?.hostname ?? 'OpenWrt');
 
@@ -35,6 +34,23 @@
     glass_transparency_dark = cfg.get_first('glass', 'global', 'transparency_dark') ?? glass_transparency_dark;
     glass_font_size         = cfg.get_first('glass', 'global', 'font_size')         ?? glass_font_size;
   }
+
+  /* Sanitize config values before injecting them into inline CSS.
+     UCI values are user-controlled; never emit them unchecked. */
+  const css_hex = function(v, fallback) {
+    return match(v, /^#[0-9A-Fa-f]{6}$/) ? v : fallback;
+  };
+  const css_range = function(v, lo, hi, fallback) {
+    const n = +v;
+    return (n >= lo && n <= hi) ? n : fallback;
+  };
+  glass_primary           = css_hex(glass_primary, '#007AFF');
+  glass_dark_primary      = css_hex(glass_dark_primary, '#0A84FF');
+  glass_blur              = css_range(glass_blur, 0, 50, 20);
+  glass_transparency      = css_range(glass_transparency, 0, 1, 0.72);
+  glass_blur_dark         = css_range(glass_blur_dark, 0, 50, 25);
+  glass_transparency_dark = css_range(glass_transparency_dark, 0, 1, 0.30);
+  glass_font_size         = css_range(glass_font_size, 8, 32, 14);
 
   /* Read dark.css for inline injection */
   const dark_css = readfile('/www/luci-static/glass/css/dark.css');

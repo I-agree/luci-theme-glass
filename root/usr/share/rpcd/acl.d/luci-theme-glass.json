@@ -1,18 +1,1 @@
-{
-    "luci-theme-glass": {
-        "description": "Grant access for luci-theme-glass",
-        "read": {
-            "uci": [ "glass" ],
-            "file": {
-                "/www/luci-static/glass/background/*": [ "list" ]
-            },
-            "ubus": {
-                "network.interface": [ "dump" ],
-                "network.device": [ "status" ]
-            }
-        },
-        "write": {
-            "uci": [ "glass" ]
-        }
-    }
-}
+{"luci-theme-glass": {"description": "Grant access for luci-theme-glass", "read": {"uci": ["glass"], "file": {"/www/luci-static/glass/background/*": ["list"], "/proc/cpuinfo": ["read"]}, "ubus": {"system": ["board", "info"], "network.interface": ["dump"], "network.device": ["status"]}}, "write": {"uci": ["glass"]}}}

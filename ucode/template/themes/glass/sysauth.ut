@@ -3,7 +3,6 @@
   import { readfile, access } from 'fs';
   import { cursor } from 'uci';
 
-  const glass_version = trim(readfile('/usr/share/ucode/luci/template/themes/glass/version')) ?? '?';
   const boardinfo = ubus.call('system', 'board');
   const hostname = striptags(boardinfo?.hostname ?? 'OpenWrt');
 
@@ -315,11 +314,17 @@
         </div>
         {% endif %}
 
-        <form class="login-form" id="login-form" method="post" action="{{ http.getenv('REQUEST_URI') }}">
+        {% if (auth_message && !fuser): %}
+        <div class="login-error">
+          {{ auth_message }}
+        </div>
+        {% endif %}
+
+        <form class="login-form" id="login-form" method="post">
           <div class="login-field">
             <label for="luci_username">{{ _('Username') }}</label>
             <input type="text" id="luci_username" name="luci_username"
-                   value=""
+                   value="{{ entityencode(duser ?? '', true) }}"
                    autocomplete="username"
                    autofocus>
           </div>
@@ -329,6 +334,23 @@
             <input type="password" id="luci_password" name="luci_password"
                    autocomplete="current-password">
           </div>
+
+          {% if (auth_fields): %}
+            {% for (let field in auth_fields): %}
+          <div class="login-field">
+            <label for="luci_auth_{{ field.name }}">{{ _(field.label ?? field.name) }}</label>
+            <input type="{{ field.type ?? 'text' }}"
+                   id="luci_auth_{{ field.name }}"
+                   name="{{ field.name }}"
+                   {% if (field.placeholder): %}placeholder="{{ field.placeholder }}"{% endif %}
+                   {% if (field.inputmode): %}inputmode="{{ field.inputmode }}"{% endif %}
+                   {% if (field.pattern): %}pattern="{{ field.pattern }}"{% endif %}
+                   {% if (field.maxlength): %}maxlength="{{ field.maxlength }}"{% endif %}
+                   {% if (field.autocomplete): %}autocomplete="{{ field.autocomplete }}"{% endif %}
+                   {% if (field.required): %}required{% endif %}>
+          </div>
+            {% endfor %}
+          {% endif %}
 
           <input type="submit" class="login-btn" value="{{ _('Log in') }}">
         </form>

@@ -204,3 +204,11 @@ msgstr ""
 msgid ""
 "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr ""
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Expecting a hex color value like #007AFF."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Expecting a number between 0 and 1."
+msgstr ""

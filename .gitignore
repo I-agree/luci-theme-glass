@@ -1,0 +1,27 @@
+# Internal use
+docs/
+/resources/
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Signing keys (secret key is in GitHub Secrets, NEVER commit)
+# Public keys under root/etc/apk/keys/ and root/etc/opkg/keys/ are required
+# for package verification and MUST stay tracked.
+/keys/
+*.sec
+*.rsa
+!.rsa.pub
+
+# Build output
+dist/
+
+# Node modules (for LESS compilation)
+node_modules/
+package-lock.json
